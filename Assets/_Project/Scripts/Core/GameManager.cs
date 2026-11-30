@@ -36,6 +36,7 @@ public static class GameManager
     public static GameManagerConfig config = Resources.Load<GameManagerConfig>("GameManagerConfig");
     public static int totaleGhostCaught = 0;
     public static bool switching = false; //soon enuum of it when pause or more rule
+    public static bool sawGhostThisFrame = false;
     public static Dictionary<GhostType, GameObject> ghostModels = new();
     public static Dictionary<RoomTypes, List<GhostType>> ghostInRooms = new();
     public static Action initRoomGenaration;
@@ -100,17 +101,16 @@ public static class GameManager
         List<GhostType> remainingGhost = Enum.GetValues(typeof(GhostType)).Cast<GhostType>().ToList();
 
         //here the ghost that have always this spawn (only if that room wants ghosts)
-        //Boe en Bewoner gaan nooit naar een andere kamer: wil hun kamer geen spoken, dan doen ze niet mee.
-        remainingGhost.Remove(GhostType.Bewoner);
-        remainingGhost.Remove(GhostType.Boe);
+        // count for prototype or testing
         if (GhostCountFor(RoomTypes.attic) > 0) AddGhostToRoom(RoomTypes.attic, GhostType.Bewoner);
         if (GhostCountFor(RoomTypes.livingRoom) > 0) AddGhostToRoom(RoomTypes.livingRoom, GhostType.Boe);
+        if (GhostCountFor(RoomTypes.livingRoom) > 0) AddGhostToRoom(RoomTypes.livingRoom, GhostType.Giechel);
 
         //loop all and add random ghost
         //DDD check soon or it is really rng ok
         foreach (RoomTypes roomType in spawnableGhostRoom)
         {
-            // "<" en niet "!=": een kamer met 0 spoken mag nooit in een eindeloze lus komen.
+            // "<" en niet "!=": een kamer met 0 spoken mag nooit in een eindeloze lus komen. //... u know that every room always have 2 ghost soon so u make a mistake here... u added that
             while (ghostInRooms[roomType].Count < GhostCountFor(roomType) && remainingGhost.Count > 0)
             {
                 GhostType randomGhost = GetRandomValueOutOfList<GhostType>(remainingGhost);

@@ -6,7 +6,7 @@ public class FearMeter : MonoBehaviour
     [Header("UI")]
     [SerializeField] private Slider slider;
 
-    [SerializeField] private bool seeGhost = false;//test
+    private bool seeGhost => GameManager.sawGhostThisFrame;
     private float currentFear = 0f;
 
     // De getallen staan in Data/GameSettings (kopje Angstmeter), zodat ontwerpers ze kunnen aanpassen.
@@ -51,7 +51,7 @@ public class FearMeter : MonoBehaviour
 
     bool CanIncreaseFear()
     {
-        bool succes = !GameManager.gameOver && !GameManager.AllGhostInRoomAreCatch() && !seeGhost;
+        bool succes = !GameManager.gameOver && seeGhost; //&& !GameManager.AllGhostInRoomAreCatch() old
         return succes;
     }
 }

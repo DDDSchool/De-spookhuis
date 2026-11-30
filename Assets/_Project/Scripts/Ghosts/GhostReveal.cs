@@ -53,6 +53,9 @@ public class GhostReveal : MonoBehaviour
     // LateUpdate: na de Update van de zaklamp, zodat Light() van deze frame al binnen is.
     void LateUpdate()
     {
+        GameManager.sawGhostThisFrame = false;
+        if (Visibility != 0) GameManager.sawGhostThisFrame = true;
+
         if (!needsLight) return;
 
         float speed = litThisFrame ? 1f / settings.ghostRevealSeconds : -1f / settings.ghostFadeSeconds;

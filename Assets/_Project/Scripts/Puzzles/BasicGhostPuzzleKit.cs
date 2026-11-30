@@ -15,6 +15,7 @@ public class BasicGhostPuzzleKit : MonoBehaviour
     {
         if (alrSolved) return;
         alrSolved = true;
+        print($"solved {this} puzzle");
 
         // Gevangen: helemaal zichtbaar, ook zonder UV-licht, zodat je het spook ziet wegvliegen.
         if (TryGetComponent(out GhostReveal reveal)) reveal.ShowFully();

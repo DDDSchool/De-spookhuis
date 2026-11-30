@@ -7,18 +7,20 @@ public class RoomManager : MonoBehaviour
     [Tooltip("where the roomFolder is of that room *in scene")] public GameObject roomFolder;
     [SerializeField] private Transform spawnable;
     public List<Transform> StorageSpawnable; //mabye need a way to reset or reloading scene
+    [Tooltip("every lamp that can be toggle by lightswitch")]
+    public List<Light> allLamp = new();
 
     [Space(10)]
     public RoomTypes roomType;
     [SerializeField] [Tooltip("if this is where u start")] private bool startingRoom = false;
     [Tooltip("Hoeveel spoken deze kamer krijgt (alleen voor woonkamer, keuken en zolder). 0 = geen.")]
-    [Min(0)] public int ghostCount = 2;
+    [Min(0)] public int ghostCount = 2; //changable for prototype
     [Tooltip("Dicht: de deur naar deze kamer blijft op slot (rood). Voor het prototype, waar alleen de woonkamer open is.")]
     public bool closed = false;
     
     [HideInInspector] public List<Transform> allSpawnableLocation;
     [HideInInspector] public int ghostCaught = 0;
-    [HideInInspector] public bool lightState;
+    [HideInInspector] public bool lightState = false;
     private List<Transform> spawnableSpots;
 
     //configs
@@ -45,8 +47,6 @@ public class RoomManager : MonoBehaviour
 
     public void GenarateRoom()
     {
-        //refresh: alleen plekken die echt in deze kamer liggen.
-        //Gekopieerde Spawnable-mappen kunnen nog op de plek van een andere kamer staan; dan zou het spook daar belanden.
         allSpawnableLocation = new();
         if (spawnable)
         {
@@ -72,8 +72,7 @@ public class RoomManager : MonoBehaviour
                 allSpawnableLocation.Remove(spot);
                 newGhost.transform.position = spot.position;
             }
-            // Eerst de puzzel klaarzetten, terwijl het spook nog aan staat (een puzzel die een coroutine
-            // start, zoals Giechel, kan dat niet op een object dat uit staat).
+            
             BasicGhostPuzzleKit ghostScript = newGhost.GetComponent<BasicGhostPuzzleKit>();
             ghostScript.OnCreate(this);
 

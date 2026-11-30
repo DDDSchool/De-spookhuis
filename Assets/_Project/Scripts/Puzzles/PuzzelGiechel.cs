@@ -8,8 +8,11 @@ public class PuzzelGiechel: BasicGhostPuzzleKit
     public override void OnCreate(RoomManager room)
     {
         roomManager = room;
+    }
 
-        StartCoroutine(WaitForLighting());
+    void Start()
+    {
+        StartCoroutine(WaitForLighting()); //disable when unload...
     }
 
     IEnumerator WaitForLighting()
