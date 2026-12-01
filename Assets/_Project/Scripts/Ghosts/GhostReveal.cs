@@ -54,9 +54,9 @@ public class GhostReveal : MonoBehaviour
     void LateUpdate()
     {
         GameManager.sawGhostThisFrame = false;
-        if (Visibility != 0) GameManager.sawGhostThisFrame = true;
 
         if (!needsLight) return;
+        if (Visibility != 0) GameManager.sawGhostThisFrame = true;
 
         float speed = litThisFrame ? 1f / settings.ghostRevealSeconds : -1f / settings.ghostFadeSeconds;
         litThisFrame = false;

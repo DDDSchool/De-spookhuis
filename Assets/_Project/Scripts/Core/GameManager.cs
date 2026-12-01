@@ -103,7 +103,7 @@ public static class GameManager
         //here the ghost that have always this spawn (only if that room wants ghosts)
         // count for prototype or testing
         if (GhostCountFor(RoomTypes.attic) > 0) AddGhostToRoom(RoomTypes.attic, GhostType.Bewoner);
-        if (GhostCountFor(RoomTypes.livingRoom) > 0) AddGhostToRoom(RoomTypes.livingRoom, GhostType.Boe);
+        if (GhostCountFor(RoomTypes.livingRoom) > 0) AddGhostToRoom(RoomTypes.livingRoom, GhostType.Fluisteraar);
         if (GhostCountFor(RoomTypes.livingRoom) > 0) AddGhostToRoom(RoomTypes.livingRoom, GhostType.Giechel);
 
         //loop all and add random ghost

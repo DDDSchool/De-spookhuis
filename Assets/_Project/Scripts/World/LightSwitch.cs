@@ -9,7 +9,7 @@ public class LightSwitch: Toggleable
 
     //configs
     const float switchAngle = 44;
-    const float switchdur = .1f;
+    const float switchdur = .2f;
 
     protected override void Start()
     {
@@ -21,7 +21,7 @@ public class LightSwitch: Toggleable
     {
         base.Set(state);
         
-        Vector3 target = new Vector3(0, 0, switchAngle * (state? 1: -1));
+        Vector3 target = new Vector3(0, 0, switchAngle + (state? 0: 90));
         switcher.DORotate(target, switchdur);
 
         GameManager.currentRoom.lightState = state;

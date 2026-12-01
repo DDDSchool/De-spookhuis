@@ -4494,7 +4494,7 @@ MonoBehaviour:
   roomType: 2
   startingRoom: 0
   ghostCount: 2
-  closed: 0
+  closed: 1
   allSpawnableLocation: []
   ghostCaught: 0
   lightState: 0
@@ -4630,6 +4630,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1889090662}
   - {fileID: 1096965434}
   - {fileID: 1595707502}
   - {fileID: 1121419290}
@@ -10423,7 +10424,6 @@ Transform:
   m_Children:
   - {fileID: 617077995}
   - {fileID: 2080643968}
-  - {fileID: 1889090662}
   m_Father: {fileID: 59359783}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1239320489
@@ -10695,9 +10695,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6017126662691533034, guid: 7fca43cf2cc107e4099ae343a231eaca, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: -4732571751300008289, guid: 7fca43cf2cc107e4099ae343a231eaca, type: 3}
       propertyPath: m_Name
       value: Bank
+      objectReference: {fileID: 0}
+    - target: {fileID: -4732571751300008289, guid: 7fca43cf2cc107e4099ae343a231eaca, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -1475323882189614271, guid: 7fca43cf2cc107e4099ae343a231eaca, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5698264536515671509, guid: 7fca43cf2cc107e4099ae343a231eaca, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6753414889729774280, guid: 7fca43cf2cc107e4099ae343a231eaca, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15071,14 +15091,14 @@ Transform:
   m_GameObject: {fileID: 1889090661}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3, y: 0, z: -2.5}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 174234452}
   - {fileID: 828873670}
   - {fileID: 958621949}
-  m_Father: {fileID: 1238643223}
+  m_Father: {fileID: 617077995}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1899416253
 GameObject:
@@ -15364,7 +15384,7 @@ MonoBehaviour:
   roomType: 3
   startingRoom: 0
   ghostCount: 2
-  closed: 0
+  closed: 1
   allSpawnableLocation: []
   ghostCaught: 0
   lightState: 0
