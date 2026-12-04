@@ -1,8 +1,11 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class PuzzelGiechel: BasicGhostPuzzleKit
 {
+    [Tooltip("The Text where the amount of light on/off u need to do")] [SerializeField] private TextMeshProUGUI amountText;
+
     private RoomManager roomManager;
     private int amountOfLightRemaining;
 
@@ -15,6 +18,7 @@ public class PuzzelGiechel: BasicGhostPuzzleKit
 
         //rng amount of light on/off for the puzzle
         amountOfLightRemaining = UnityEngine.Random.Range(lightOnOff.x, lightOnOff.y);
+        amountText.text = amountOfLightRemaining.ToString();
     }
 
     void Start()
