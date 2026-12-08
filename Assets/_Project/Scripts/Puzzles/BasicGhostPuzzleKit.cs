@@ -4,7 +4,22 @@ using UnityEngine;
 [DisallowMultipleComponent] //disable multipuzzel in one
 public class BasicGhostPuzzleKit : MonoBehaviour
 {
+    //could do that the currenttick when u see a ghost go down by 5 second so the time is not fullyreseted
+
+    [SerializeField] private AudioSource audioSource;
     private bool alrSolved = false; //debounce
+    private float currentHintTick = 0;
+    private bool foundGhost = false;
+
+    const float softVolume = 0.8f;
+    const float timeBetweenHint = 60;
+
+    protected virtual void Update()
+    {
+        if (!foundGhost) return;
+        currentHintTick += Time.deltaTime;
+        if (currentHintTick >= timeBetweenHint) PlayHint(true);
+    }
     
     public virtual void OnCreate(RoomManager room)
     {
@@ -25,5 +40,17 @@ public class BasicGhostPuzzleKit : MonoBehaviour
          .OnComplete(() => Destroy(gameObject));
 
         GameManager.CaughtGhost();
+    }
+
+    public virtual void PlayHint(bool isHard = false)
+    {
+        if (audioSource.isPlaying) return;
+        float volume = isHard? 1 : softVolume;
+        audioSource.volume = volume;
+        audioSource.Play();
+
+        //set the value's
+        currentHintTick = 0;
+        foundGhost = true;
     }
 }

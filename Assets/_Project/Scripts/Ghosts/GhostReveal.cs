@@ -21,14 +21,19 @@ public class GhostReveal : MonoBehaviour
     GameSettings settings;
     MaterialPropertyBlock block;
     Color baseColor;
+    BasicGhostPuzzleKit basicGhost;
     bool litThisFrame;
     bool needsLight = true;
+    bool gaveHintAlready = false;
+
+    const float minVisibleToMakeHint = .5f;
 
     void Awake()
     {
         settings = GameManager.config.settings;
         block = new MaterialPropertyBlock();
         baseColor = card.sharedMaterial.GetColor(BaseColorId);
+        basicGhost = GetComponent<BasicGhostPuzzleKit>();
 
         // Eén keer zoeken (niet elke frame). Ook zaklampen in een kamer die nu uit staat tellen mee.
         needsLight = FindAnyObjectByType<Flashlight>(FindObjectsInactive.Include) != null;
@@ -57,6 +62,14 @@ public class GhostReveal : MonoBehaviour
 
         if (!needsLight) return;
         if (Visibility != 0) GameManager.sawGhostThisFrame = true;
+
+        //check or it can give a hint?
+        if (!gaveHintAlready && Visibility >= minVisibleToMakeHint)
+        {
+            gaveHintAlready = true;
+            basicGhost.PlayHint();
+        }
+        else if (gaveHintAlready && Visibility < minVisibleToMakeHint) gaveHintAlready = false;
 
         float speed = litThisFrame ? 1f / settings.ghostRevealSeconds : -1f / settings.ghostFadeSeconds;
         litThisFrame = false;

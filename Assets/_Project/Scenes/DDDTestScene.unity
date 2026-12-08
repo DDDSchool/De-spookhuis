@@ -11299,6 +11299,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1045628569982828526, guid: 0a586e54081edde4182e3197e586a737, type: 3}
+      propertyPath: m_PhysicsLayerMask.m_Bits
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1045628569982828526, guid: 0a586e54081edde4182e3197e586a737, type: 3}
+      propertyPath: m_PhysicsTriggerInteraction
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2047258949365670699, guid: 0a586e54081edde4182e3197e586a737, type: 3}
+      propertyPath: m_RaycastMask.m_Bits
+      value: 2147483689
+      objectReference: {fileID: 0}
     - target: {fileID: 2383673110851588988, guid: 0a586e54081edde4182e3197e586a737, type: 3}
       propertyPath: m_LocalPosition.x
       value: 16.503
@@ -11346,6 +11358,18 @@ PrefabInstance:
     - target: {fileID: 2383673110851588991, guid: 0a586e54081edde4182e3197e586a737, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8039576371183247729, guid: 0a586e54081edde4182e3197e586a737, type: 3}
+      propertyPath: m_PhysicsLayerMask.m_Bits
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8039576371183247729, guid: 0a586e54081edde4182e3197e586a737, type: 3}
+      propertyPath: m_PhysicsTriggerInteraction
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9041489256362360244, guid: 0a586e54081edde4182e3197e586a737, type: 3}
+      propertyPath: m_RaycastMask.m_Bits
+      value: 2147483689
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
