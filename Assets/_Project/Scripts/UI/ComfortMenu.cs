@@ -7,6 +7,7 @@ public class ComfortMenu : MonoBehaviour
 {
     [SerializeField] ComfortSettings comfort;
     [SerializeField] Toggle smoothMoveToggle;
+    [SerializeField] Toggle snapTurnToggle;
     [SerializeField] Toggle vignetteToggle;
     [SerializeField] Toggle seatedToggle;
     [SerializeField] Slider volumeSlider;
@@ -15,11 +16,13 @@ public class ComfortMenu : MonoBehaviour
     {
         // Laat zien wat er nu aan staat, zonder meteen iets te veranderen.
         smoothMoveToggle.SetIsOnWithoutNotify(comfort.SmoothMove);
+        snapTurnToggle.SetIsOnWithoutNotify(comfort.SnapTurn);
         vignetteToggle.SetIsOnWithoutNotify(comfort.VignetteOn);
         seatedToggle.SetIsOnWithoutNotify(comfort.Seated);
         volumeSlider.SetValueWithoutNotify(comfort.Volume);
 
         smoothMoveToggle.onValueChanged.AddListener(comfort.SetSmoothMove);
+        snapTurnToggle.onValueChanged.AddListener(comfort.SetSnapTurn);
         vignetteToggle.onValueChanged.AddListener(comfort.SetVignette);
         seatedToggle.onValueChanged.AddListener(comfort.SetSeated);
         volumeSlider.onValueChanged.AddListener(OnVolumeChanged);

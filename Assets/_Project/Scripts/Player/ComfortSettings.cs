@@ -5,14 +5,15 @@ using UnityEngine.XR.Interaction.Toolkit.Locomotion.Movement;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Turning;
 using UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets;
 
-// Zet de comfort-keuzes op de speler: teleport of vloeiend lopen, vignet, zittend spelen en volume.
+// Zet de comfort-keuzes op de speler: teleport of vloeiend lopen, snap turn, vignet, zittend spelen en volume.
 // De startwaarden komen uit GameSettings; het comfort-menu roept de Set-functies aan.
-// Waarom alleen de linker controller? In de XR Origin van het pathway loopt de linker stick,
-// en doet de rechter stick altijd teleport en snap turn.
+// In de XR Origin van het pathway is de linker stick voor lopen (of teleport)
+// en de rechter stick voor draaien (snap of vloeiend) en teleport.
 public class ComfortSettings : MonoBehaviour
 {
     [SerializeField] GameSettings settings;
     [SerializeField] ControllerInputActionManager leftController;
+    [SerializeField] ControllerInputActionManager rightController;
     [SerializeField] ContinuousMoveProvider moveProvider;
     [SerializeField] SnapTurnProvider snapTurnProvider;
     [Tooltip("De Mesh Renderer van de TunnelingVignette onder de camera.")]
@@ -24,11 +25,13 @@ public class ComfortSettings : MonoBehaviour
     public bool VignetteOn { get; private set; }
     public bool Seated { get; private set; }
     public float Volume { get; private set; }
+    public bool SnapTurn { get; private set; }
 
     void Awake()
     {
         // Eerst alleen de keuzes onthouden, zodat het menu ze in Start al kan lezen.
         SmoothMove = settings.smoothMoveAtStart;
+        SnapTurn = settings.snapTurnAtStart;
         VignetteOn = settings.vignetteAtStart;
         Volume = Mathf.Min(settings.startVolume, settings.volumeCap);
     }
@@ -38,6 +41,7 @@ public class ComfortSettings : MonoBehaviour
         moveProvider.moveSpeed = settings.moveSpeed;
         snapTurnProvider.turnAmount = settings.snapTurnDegrees;
         SetSmoothMove(SmoothMove);
+        SetSnapTurn(SnapTurn);
         SetVignette(VignetteOn);
         SetVolume(Volume);
     }
@@ -53,6 +57,12 @@ public class ComfortSettings : MonoBehaviour
     {
         SmoothMove = on;
         leftController.smoothMotionEnabled = on; // aan = linker stick loopt, uit = linker stick teleporteert
+    }
+
+    public void SetSnapTurn(bool on)
+    {
+        SnapTurn = on;
+        rightController.smoothTurnEnabled = !on; // snap turn aan = vloeiend draaien uit (en andersom)
     }
 
     public void SetVignette(bool on)

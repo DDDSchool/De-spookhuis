@@ -11,6 +11,9 @@ public class GameSettings : ScriptableObject
     [Tooltip("Uit = teleport (de standaard, want dat voorkomt misselijkheid). Aan = vloeiend lopen met de linker stick.")]
     public bool smoothMoveAtStart = false;
 
+    [Tooltip("Aan = draaien in stappen met de rechter stick (de standaard, want dat voorkomt misselijkheid). Uit = vloeiend draaien.")]
+    public bool snapTurnAtStart = true;
+
     [Tooltip("Vignet bij vloeiend lopen: de randen van het beeld worden donker zolang je loopt.")]
     public bool vignetteAtStart = true;
 
