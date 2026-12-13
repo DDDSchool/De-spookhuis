@@ -10,11 +10,14 @@ public class PuzzelFluisteraar: BasicGhostPuzzleKit
 
     public override void OnCreate(RoomManager room)
     {
+        // Een eigen spookplek voor de radio, en die plek uit de lijst halen,
+        // zodat het volgende spook niet bovenop de radio komt.
         Transform spot = GameManager.GetRandomValueOutOfList<Transform>(room.allSpawnableLocation);
-        room.StorageSpawnable.Remove(spot);
-
         if (spot == null) {Debug.LogError("no spot left"); return;}
-        radio = Instantiate(radioPrehabs, spot.position, spot.rotation, spot.parent);
+        room.allSpawnableLocation.Remove(spot);
+
+        // In de kamermap, zodat de radio mee uitgaat als je de kamer verlaat.
+        radio = Instantiate(radioPrehabs, spot.position, spot.rotation, room.roomFolder.transform);
         XRSimpleInteractable simpleInteractable = radio.GetComponent<XRSimpleInteractable>();
         simpleInteractable.selectEntered.AddListener(OnRadioTurnOn);
     }

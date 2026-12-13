@@ -58,8 +58,8 @@ public class GhostReveal : MonoBehaviour
     // LateUpdate: na de Update van de zaklamp, zodat Light() van deze frame al binnen is.
     void LateUpdate()
     {
-        GameManager.sawGhostThisFrame = false;
-
+        // Spoken zetten de vlag alleen AAN; de FearMeter leest hem en zet hem weer uit.
+        // (Als elk spook hem ook uitzette, besliste bij 2 spoken het laatste spook.)
         if (!needsLight) return;
         if (Visibility != 0) GameManager.sawGhostThisFrame = true;
 

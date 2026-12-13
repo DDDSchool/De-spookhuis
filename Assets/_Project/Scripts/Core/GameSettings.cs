@@ -67,6 +67,16 @@ public class GameSettings : ScriptableObject
     [Tooltip("Hoeveel de angst zakt als je een spook vangt. Voorlopig.")]
     [Range(0f, 100f)] public float fearPerCatch = 15f;
 
+    [Header("Vangen (feedback)")]
+    [Tooltip("Hoe lang het bericht 'Gevangen!' blijft staan na een vangst, in seconden.")]
+    [Range(0.5f, 4f)] public float catchMessageSeconds = 1.5f;
+
+    [Tooltip("Hoe sterk beide controllers trillen bij een vangst (0 tot 1).")]
+    [Range(0f, 1f)] public float catchHapticStrength = 0.6f;
+
+    [Tooltip("Hoe lang beide controllers trillen bij een vangst, in seconden.")]
+    [Range(0.05f, 1f)] public float catchHapticSeconds = 0.3f;
+
     [Header("Einde (gewonnen of game-over)")]
     [Tooltip("Hoeveel seconden na de laatste vangst het 'Gevangen!'-paneel verschijnt, zodat je het spook nog ziet wegvliegen.")]
     [Range(0f, 6f)] public float winPanelDelay = 2f;

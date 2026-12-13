@@ -17,8 +17,8 @@ Volgorde van het werk. Het ontwerp staat in `GAME_DESIGN.md`; hier staat wanneer
 | wo 11 nov | Design Document / Projectdocument inleveren |
 | **vr 13 nov** | **Unity VR pathway: missie 1 en 2 af** (VR Basics, Events and Interactions) |
 | 12 t/m 25 nov | **Fase 1 – Prototype** (inleveren wo 25 nov); pathway missie 1 en 2 vóór vr 13 nov |
-| 26 nov t/m 16 dec | **Fase 2 – MVP / Vertical Slice** (inleveren wo 16 dec); pathway missie 3 (voorstel) |
-| 17 dec t/m 13 jan | **Fase 3 – Polish** (Polished Build wo 13 jan; feature freeze wo 6 jan, voorstel) |
+| 26 nov t/m 18 dec | **Fase 2 – MVP / Vertical Slice** (inleveren vr 18 dec, verschoven van wo 16 dec); pathway missie 3 (voorstel) |
+| 19 dec t/m 13 jan | **Fase 3 – Polish** (Polished Build wo 13 jan; feature freeze wo 6 jan, voorstel) |
 | vr 15 jan | Play Expo |
 
 ## Fase 1 – Prototype (t/m wo 25 nov)
@@ -37,17 +37,17 @@ Bevat (alleen Must): teleport, snap turn, vignette, handen; riem met zaklamp en 
 
 Klaar-criteria: iedereen heeft pathway missie 1 en 2 af (vr 13 nov); een ronde duurt < 3 minuten en kan niet vastlopen; 72 fps op de Quest 3 (met marge, zodat het ook op de Quest 3S kan); twee mensen buiten het team snappen wat ze moeten doen.
 
-## Fase 2 – MVP / Vertical Slice (t/m wo 16 dec)
+## Fase 2 – MVP / Vertical Slice (t/m vr 18 dec)
 
 Doel: de woonkamer is af op eindkwaliteit, met Boe en Giechel en alle systemen.
 
-**Pathway in deze fase:** missie 3 (comfort, optimalisatie, lighting, bouwen en delen) past bij het polijsten en de eerste echte build. Voorstel: af vóór de vertical slice (wo 16 dec); vraag de docent naar de echte deadline.
+**Pathway in deze fase:** missie 3 (comfort, optimalisatie, lighting, bouwen en delen) past bij het polijsten en de eerste echte build. Voorstel: af vóór de vertical slice (vr 18 dec); vraag de docent naar de echte deadline.
 
 | Periode | Focus |
 | --- | --- |
 | 26 nov t/m 2 dec | woonkamer-set, props, palet, materialen (modellen klaar op 27 nov); placeholders vervangen door de echte modellen; puzzel Giechel |
 | 3 t/m 9 dec | spoken Boe en Giechel met animaties, zaklamp, spookval, riem, horloge; gedachtebel, geefzone, vang-feedback, trilling afstellen |
-| 10 t/m 16 dec | UI echt, zuig-effect, zwarte deur; gang en ruimtes laden, balans startwaarden, build en playtest |
+| 10 t/m 18 dec | UI echt, zuig-effect, zwarte deur; gang en ruimtes laden, balans startwaarden, build en playtest |
 
 Klaar-criteria: iedereen heeft pathway missie 3 af (voorstel); alle Must-kaarten voor woonkamer, Boe, Giechel, spookval, riem en zwarte deur staan op Klaar; drie mensen buiten het team spelen de woonkamer uit zonder hulp; niets grijs of placeholder meer in de woonkamer; 72 fps. Daarna geen nieuwe features.
 
@@ -59,7 +59,7 @@ Doel: woonkamer, gang en slaapkamer met vier spoken, alles afgewerkt.
 
 | Periode | Focus |
 | --- | --- |
-| 17 dec t/m 6 jan | slaapkamer met Laken en Fluisteraar, gang als hub, eindscherm, comfort-instellingen (kerstperiode: alleen losse taken) |
+| 19 dec t/m 6 jan | slaapkamer met Laken en Fluisteraar, gang als hub, eindscherm, comfort-instellingen (kerstperiode: alleen losse taken) |
 | 7 t/m 13 jan | alleen polish: VFX en SFX, balans, bugs, laadtijden, playtests, definitieve build |
 | 14 jan | test op een schone Quest en backup van het project |
 
@@ -75,7 +75,7 @@ School vraagt dat we het [VR Development pathway van Unity Learn](https://learn.
 | --- | --- | --- |
 | **1 VR Basics:** 1.1 projectopzet, 1.2 locomotion, 1.3 grabbables, 1.4 sockets | **af vr 13 nov** (Prototype) | Projectopzet voor de Quest; teleport en snap turn; voorwerpen pakken, houden en gooien (5+ soorten); **sockets** voor de riem (zaklamp, spookval) en de geefzone |
 | **2 Events and Interactions:** 2.1 audio en haptics, 2.2 activation events, 2.3 near-far en ray interactors, 2.4 user interface | **af vr 13 nov** (Prototype) | Spatial audio en `HapticsManager`; **activation events** voor de zaklamp (trekker = aan, lichtbundel); ray en near-far voor deuren, lades en klikken op de zwarte deur; menu's en horloge als world-space UI |
-| **3 Ergonomics and Optimization:** 3.1 comfort en toegankelijkheid, 3.2 optimalisatie, 3.3 lighting, 3.4 building en sharing | MVP (26 nov t/m 16 dec) | Vignet, zittend/staand, comfort-instellingen; 72 fps met marge (ook Quest 3S); **baked licht** in de woonkamer; APK bouwen en laten testen |
+| **3 Ergonomics and Optimization:** 3.1 comfort en toegankelijkheid, 3.2 optimalisatie, 3.3 lighting, 3.4 building en sharing | MVP (26 nov t/m 18 dec) | Vignet, zittend/staand, comfort-instellingen; 72 fps met marge (ook Quest 3S); **baked licht** in de woonkamer; APK bouwen en laten testen |
 | **4 Custom VR Development:** eigen interactables scripten (scanner, ballonpomp), escape room (number pad, keycard reader, sliding door), project 3 "clone with a twist" | MVP en Polish (26 nov t/m 13 jan) | Eigen scripts zoals `LightSwitch` en `PuzzelGiechel`, het **deurslot** (de keycard reader laat zien hoe een slot opengaat zodra aan een voorwaarde is voldaan) en de puzzels (escape-room-aanpak) |
 
 **Deadlines:** missie 1 en 2 vr 13 nov (van school). Voor missie 3 is nog geen datum bekend; missie 4 is optioneel; het voorstel staat in de fases hierboven.

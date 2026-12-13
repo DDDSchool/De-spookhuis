@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Paneel aan het einde van een ronde: "Gevangen!" of "Te bang!", met de knop Opnieuw.
+// Paneel aan het einde van een ronde: "Gevangen!" of "Te bang!", met de knoppen Opnieuw en Hoofdmenu.
 // GameManager maakt het aan (prefab in GameManagerConfig > End Screen) en roept Show aan.
 // Het paneel verschijnt één keer recht voor je hoofd; het volgt je niet (geen gedwongen beweging).
 public class EndScreen : MonoBehaviour
@@ -10,6 +10,8 @@ public class EndScreen : MonoBehaviour
     [SerializeField] TMP_Text title;
     [SerializeField] TMP_Text message;
     [SerializeField] Button retryButton;
+    [Tooltip("Naar het startmenu (GAME_DESIGN §8: opnieuw spelen of naar hoofdmenu).")]
+    [SerializeField] Button menuButton;
 
     [Header("Teksten")]
     [SerializeField] string winTitle = "Gevangen!";
@@ -20,33 +22,15 @@ public class EndScreen : MonoBehaviour
     void Awake()
     {
         retryButton.onClick.AddListener(GameManager.Restart);
+        if (menuButton) menuButton.onClick.AddListener(GameManager.RestartToMainMenu);
     }
 
     public void Show(bool won)
     {
         title.text = won ? winTitle : loseTitle;
-        message.text = won ? winMessage : loseMessage;
-        PlaceInFrontOfHead();
-    }
-
-    void PlaceInFrontOfHead()
-    {
-        Camera cam = Camera.main;
-        if (!cam) return;
-
-        // Alleen horizontaal vooruit, zodat het paneel rechtop staat, ook als je naar de grond kijkt.
-        Vector3 forward = Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up);
-        if (forward.sqrMagnitude < 0.001f) forward = cam.transform.up; // recht omhoog of omlaag gekeken
-        forward.Normalize();
-
-        // Staat er een muur of kast in de weg, dan het paneel vóór die muur zetten; anders zie je het niet
-        // en kun je niet op Opnieuw drukken.
-        GameSettings settings = GameManager.config.settings;
-        float distance = settings.endPanelDistance;
-        if (Physics.Raycast(cam.transform.position, forward, out RaycastHit hit, distance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
-            distance = Mathf.Max(hit.distance - settings.endPanelWallGap, settings.endPanelMinDistance);
-
-        transform.position = cam.transform.position + forward * distance;
-        transform.rotation = Quaternion.LookRotation(forward, Vector3.up);
+        // Met de score eronder, zoals "4 van 6 spoken gevangen" (kaart Eindscherm 4/4 en 2/4).
+        message.text = (won ? winMessage : loseMessage)
+            + "\n\n<b>" + GameManager.totaleGhostCaught + " van " + GameManager.TotalGhosts() + "</b> spoken gevangen";
+        PanelPlacement.InFrontOfHead(transform);
     }
 }

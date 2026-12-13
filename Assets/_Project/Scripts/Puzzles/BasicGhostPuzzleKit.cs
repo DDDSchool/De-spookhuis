@@ -35,6 +35,10 @@ public class BasicGhostPuzzleKit : MonoBehaviour
         // Gevangen: helemaal zichtbaar, ook zonder UV-licht, zodat je het spook ziet wegvliegen.
         if (TryGetComponent(out GhostReveal reveal)) reveal.ShowFully();
 
+        // Zuiggeluid bij het spook zelf (ruimtelijk), als het een geluidsbron heeft.
+        AudioClip suction = GameManager.config.suctionSound;
+        if (audioSource && suction) audioSource.PlayOneShot(suction);
+
         //yeet the ghost up for testing
         transform.DOMove(transform.position + Vector3.up * 5, 5)
          .OnComplete(() => Destroy(gameObject));
@@ -44,7 +48,7 @@ public class BasicGhostPuzzleKit : MonoBehaviour
 
     public virtual void PlayHint(bool isHard = false)
     {
-        if (audioSource.isPlaying) return;
+        if (!audioSource || audioSource.isPlaying) return; // geen geluidsbron op dit spook (bijv. Fluisteraar): geen hint, geen fout
         float volume = isHard? 1 : softVolume;
         audioSource.volume = volume;
         audioSource.Play();

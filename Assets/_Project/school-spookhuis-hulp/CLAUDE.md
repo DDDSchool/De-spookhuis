@@ -4,7 +4,7 @@ VR-game voor de Meta Quest 3 (standalone), gemaakt in Unity 6.3 door een schoolg
 
 1. `GAME_DESIGN.md` – wat we bouwen (kernloop, spoken, systemen, startwaarden, klassen).
 2. `HOW_IT_WORKS.md` – waar alles in het project staat en hoe je iets verandert (houd dit bestand bij als de structuur verandert).
-3. `PROJECT_PLAN.md` – in welke volgorde en wanneer (prototype wo 25 nov, vertical slice wo 16 dec, polished build wo 13 jan, Play Expo vr 15 jan).
+3. `PROJECT_PLAN.md` – in welke volgorde en wanneer (prototype wo 25 nov, vertical slice vr 18 dec, polished build wo 13 jan, Play Expo vr 15 jan).
 4. `TEST_SCENES.md` – kleine testscenes (T00–T13) per VR-techniek uit het pathway, met uitleg en hoe het in de game terugkomt. Prioriteit Should: eerst de echte game, dan de testscene eromheen. Gebruik in testscenes dezelfde scripts als de game.
 
 Trello (alle taken, en wie ze oppakt): https://trello.com/b/AK7eTg6w/spookhuis-p2. Er staat geen kopie van het bord in de repo; Claude Code kan Trello niet lezen, dus vraag Umbyz om de kaartnamen of een screenshot van de lijst als je ze nodig hebt.

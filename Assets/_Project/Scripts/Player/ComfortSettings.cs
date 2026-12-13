@@ -27,13 +27,30 @@ public class ComfortSettings : MonoBehaviour
     public float Volume { get; private set; }
     public bool SnapTurn { get; private set; }
 
+    // De keuzes van de speler blijven bewaard als de scene opnieuw laadt ("Opnieuw" of "Naar hoofdmenu").
+    // Static: die waarden horen bij het spel, niet bij deze ene scene. Pas na de eerste keuze telt dit.
+    static bool remembered;
+    static bool savedSmoothMove, savedSnapTurn, savedVignette, savedSeated;
+    static float savedVolume;
+
     void Awake()
     {
         // Eerst alleen de keuzes onthouden, zodat het menu ze in Start al kan lezen.
-        SmoothMove = settings.smoothMoveAtStart;
-        SnapTurn = settings.snapTurnAtStart;
-        VignetteOn = settings.vignetteAtStart;
-        Volume = Mathf.Min(settings.startVolume, settings.volumeCap);
+        if (remembered)
+        {
+            SmoothMove = savedSmoothMove;
+            SnapTurn = savedSnapTurn;
+            VignetteOn = savedVignette;
+            Seated = savedSeated;
+            Volume = savedVolume;
+        }
+        else
+        {
+            SmoothMove = settings.smoothMoveAtStart;
+            SnapTurn = settings.snapTurnAtStart;
+            VignetteOn = settings.vignetteAtStart;
+            Volume = Mathf.Min(settings.startVolume, settings.volumeCap);
+        }
     }
 
     void Start()
@@ -44,6 +61,18 @@ public class ComfortSettings : MonoBehaviour
         SetSnapTurn(SnapTurn);
         SetVignette(VignetteOn);
         SetVolume(Volume);
+        if (Seated) SetSeated(true);
+    }
+
+    // Na elke Set: de keuze bewaren voor de volgende keer dat de scene laadt.
+    void Remember()
+    {
+        remembered = true;
+        savedSmoothMove = SmoothMove;
+        savedSnapTurn = SnapTurn;
+        savedVignette = VignetteOn;
+        savedSeated = Seated;
+        savedVolume = Volume;
     }
 
     void LateUpdate()
@@ -57,12 +86,14 @@ public class ComfortSettings : MonoBehaviour
     {
         SmoothMove = on;
         leftController.smoothMotionEnabled = on; // aan = linker stick loopt, uit = linker stick teleporteert
+        Remember();
     }
 
     public void SetSnapTurn(bool on)
     {
         SnapTurn = on;
         rightController.smoothTurnEnabled = !on; // snap turn aan = vloeiend draaien uit (en andersom)
+        Remember();
     }
 
     public void SetVignette(bool on)
@@ -70,18 +101,21 @@ public class ComfortSettings : MonoBehaviour
         // Alleen het beeld aan of uit: de vignet-controller blijft draaien, zodat hij blijft bijhouden of je loopt.
         VignetteOn = on;
         vignette.enabled = on;
+        Remember();
     }
 
     public void SetSeated(bool seated)
     {
         Seated = seated;
         ApplyHeight();
+        Remember();
     }
 
     public void SetVolume(float volume)
     {
         Volume = Mathf.Min(volume, settings.volumeCap); // nooit boven het volumeplafond
         AudioListener.volume = Volume;
+        Remember();
     }
 
     void ApplyHeight()

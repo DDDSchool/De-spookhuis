@@ -19,6 +19,16 @@ public class GameManagerConfig : ScriptableObject
     [Tooltip("Alle instelbare getallen (Data/GameSettings). Zo kan elk script erbij via GameManager.config.settings.")]
     public GameSettings settings;
 
+    [Header("Geluiden (placeholders tot de echte er zijn)")]
+    [Tooltip("Na elke vangst, samen met het bericht Gevangen!")]
+    public AudioClip catchSound;
+    [Tooltip("Bij het spook als het gevangen wordt en wegvliegt.")]
+    public AudioClip suctionSound;
+    [Tooltip("Bij de deur als hij van slot gaat (kamer leeg).")]
+    public AudioClip doorUnlockSound;
+    [Tooltip("Als je door een deur gaat.")]
+    public AudioClip doorOpenSound;
+
     [Space(10)]
     [Header("Ghosts")]
     public List<GhostInfo> ghostInfo;

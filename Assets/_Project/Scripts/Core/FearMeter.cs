@@ -6,7 +6,7 @@ public class FearMeter : MonoBehaviour
     [Header("UI")]
     [SerializeField] private Slider slider;
 
-    private bool seeGhost => GameManager.sawGhostThisFrame;
+    private bool seeGhost;
     private float currentFear = 0f;
 
     // De getallen staan in Data/GameSettings (kopje Angstmeter), zodat ontwerpers ze kunnen aanpassen.
@@ -27,6 +27,10 @@ public class FearMeter : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Lezen en meteen uitzetten: elk zichtbaar spook zet hem in zijn LateUpdate weer aan (voor de volgende frame).
+        seeGhost = GameManager.sawGhostThisFrame;
+        GameManager.sawGhostThisFrame = false;
+
         if (!CanIncreaseFear()) return;
 
         float nextFear = currentFear + settings.fearPerSecond * Time.deltaTime;

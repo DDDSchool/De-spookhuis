@@ -103,8 +103,9 @@ public static class GameManager
         //here the ghost that have always this spawn (only if that room wants ghosts)
         // count for prototype or testing
         if (GhostCountFor(RoomTypes.attic) > 0) AddGhostToRoom(RoomTypes.attic, GhostType.Bewoner);
-        if (GhostCountFor(RoomTypes.livingRoom) > 0) AddGhostToRoom(RoomTypes.livingRoom, GhostType.Fluisteraar);
-        if (GhostCountFor(RoomTypes.livingRoom) > 0) AddGhostToRoom(RoomTypes.livingRoom, GhostType.Giechel);
+        // Woonkamer (vertical slice, PROJECT_PLAN fase 2): Boe, en wil de kamer 2 spoken dan ook Giechel.
+        if (GhostCountFor(RoomTypes.livingRoom) > 0) AddGhostToRoom(RoomTypes.livingRoom, GhostType.Boe);
+        if (GhostCountFor(RoomTypes.livingRoom) > 1) AddGhostToRoom(RoomTypes.livingRoom, GhostType.Giechel);
 
         //loop all and add random ghost
         //DDD check soon or it is really rng ok
@@ -206,13 +207,25 @@ public static class GameManager
         });
     }
 
-    // Knop "Opnieuw": fade naar zwart, alles terug op nul, scene opnieuw laden.
-    static public void Restart()
+    // Laat het startmenu zien als de scene laadt. Bij de eerste start ja; na "Opnieuw" niet,
+    // na "Naar hoofdmenu" weer wel (GameMenu leest dit).
+    public static bool showStartMenu = true;
+
+    // Knop "Opnieuw": meteen weer spelen, zonder startmenu.
+    static public void Restart() => ReloadScene(false);
+
+    // Knop "Naar hoofdmenu": de scene opnieuw, met het startmenu.
+    static public void RestartToMainMenu() => ReloadScene(true);
+
+    // Fade naar zwart, alles terug op nul, scene opnieuw laden.
+    static void ReloadScene(bool toMainMenu)
     {
         if (restarting) return;
         int sceneIndex = SceneManager.GetActiveScene().buildIndex;
         if (sceneIndex < 0) { Debug.LogError("Opnieuw werkt alleen als deze scene in Build Settings staat."); return; }
         restarting = true;
+        showStartMenu = toMainMenu;
+        Time.timeScale = 1f; // vanuit het pauzemenu: anders blijft de fade stilstaan
         AttachFadeToCamera();
 
         DOTween.To(() => roomLoadingGUIGroup.alpha, x => roomLoadingGUIGroup.alpha = x,
@@ -232,6 +245,7 @@ public static class GameManager
         DOTween.KillAll(); // ook het wachtende eindpaneel en de vliegende spoken
         currentRoom = null;
         player = null;
+        sawGhostThisFrame = false;
         ghostInRooms.Clear();
         rooms.Clear();
         initRoomGenaration = null;

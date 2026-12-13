@@ -19,7 +19,7 @@ Assets/_Project/
     Ghosts/      LookAtPlayer (later Ghost, GhostData, HidingSpot)
     Puzzles/     BasicGhostPuzzleKit (basis), PuzzleBoe, PuzzelGiechel
     World/       InteractableTrigger, Grabable, PhysicsOnTouch, RoomDoorInteractable, ReturnToStart, Toggleable, PullRope (testscene); later LightSwitch
-    UI/          ComfortMenu, FpsCounter, ButtonFeedback (later menu's, Watch, ThoughtBubble, CaughtMessage)
+    UI/          GameMenu (start- en pauzemenu), EndScreen (met score), CatchFeedback ("Gevangen!" + geluid + trilling), PanelPlacement, ComfortMenu, FpsCounter, ButtonFeedback (later Watch)
     Editor/      InteractableEditor (alleen in de editor, komt niet in de build)
   Data/          GameSettings.asset (later een GhostData per spook)
   Prefabs/       Player (de VR-speler), Zaklamp, Spookval_Placeholder
@@ -27,12 +27,13 @@ Assets/_Project/
     Kamers/      Kamer_Gang, Kamer_Woonkamer, Kamer_Keuken, Kamer_Zolder
     Spoken/      ghost (nu een placeholder-kubus)
     Deuren/      ZwarteDeur (met deurscript), door
-    UI/          SwitchingRoomGUI, ComfortPanel, InfoPanel
+    UI/          Menu (start- en pauzemenu), EindScherm, SwitchingRoomGUI, ComfortPanel, InfoPanel
   Art/
     Models/      Huis (assetpackspookhuis.fbx, Lightswitch.fbx), Daan (modelsDaan.fbx), Placeholder (oude GLB's)
     Materials/   Placeholder, Test
     UI/          Placeholder_Beer
-  Audio/         Placeholder (later roep per spook, ambient per kamer, SFX, UI)
+    Fonts/       Cinzel (titels) en Nunito (tekst en knoppen), allebei SemiBold, met hun OFL-licentie; TMP-fonts "Cinzel SDF" en "Nunito SDF" (Nunito is de standaard voor nieuwe tekst)
+  Audio/         Placeholder: gefluister, gekraak, Gevangen, Zuig, DeurOntgrendeld (later roep per spook, ambient per kamer)
   VFX/           (later: zuig-effect, Gevangen!, zwarte deur)
   _Oud/          wat we niet meer gebruiken (template-resten, oude testscenes); niet in de build
   school-spookhuis-hulp/   deze documenten
@@ -116,6 +117,9 @@ Panelen zijn world-space en staan als prefab in `Prefabs/UI`. Tekst en plaatjes 
 
 ### Geluid, VFX en kleuren
 - **Geluid:** de roep van een spook staat in zijn GhostData; ambient hoort bij de kamer. Houd alles onder het volumeplafond.
+  De vaste geluiden (vangen, zuigen, deur van slot, deur open) staan in `Resources/GameManagerConfig`. Vervang daar een placeholder door het echte geluid, dan klopt het overal tegelijk.
+- **Spoken per kamer:** `ghostCount` op de `RoomManager` van de kamer (nu 2). Moet een kamer wachten op andere kamers, sleep die kamers in `unlockAfter` (de zolder wacht op woonkamer en keuken).
+- **Lettertypes:** titels in Cinzel SDF, de rest in Nunito SDF (`Art/Fonts`). Mist er een teken, dan valt TMP terug op LiberationSans.
 - **VFX:** zuig-effect, "Gevangen!" en de zwarte deur zitten in `VFX/`.
 - **Kleuren:** palet per kamer staat in `Art/Palette`.
 

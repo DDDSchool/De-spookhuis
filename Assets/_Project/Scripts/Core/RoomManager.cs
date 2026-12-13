@@ -17,6 +17,8 @@ public class RoomManager : MonoBehaviour
     [Min(0)] public int ghostCount = 2; //changable for prototype
     [Tooltip("Dicht: de deur naar deze kamer blijft op slot (rood). Voor het prototype, waar alleen de woonkamer open is.")]
     public bool closed = false;
+    [Tooltip("De deur naar deze kamer gaat pas open als deze kamers leeg zijn (alle spoken gevangen). Zo is de zolder de laatste kamer.")]
+    public List<RoomManager> unlockAfter = new();
     
     [HideInInspector] public List<Transform> allSpawnableLocation;
     [HideInInspector] public int ghostCaught = 0;
@@ -88,6 +90,23 @@ public class RoomManager : MonoBehaviour
         foreach (RoomManager other in GameManager.rooms.Values)
         {
             if (other != this && Vector3.Distance(other.transform.position, point) < myDistance) return false;
+        }
+        return true;
+    }
+
+    // Leeg = alle spoken die deze kamer kreeg zijn gevangen (een kamer zonder spoken is meteen leeg).
+    public bool IsCleared()
+    {
+        if (!GameManager.ghostInRooms.TryGetValue(roomType, out List<GhostType> ghosts)) return true;
+        return ghostCaught >= ghosts.Count;
+    }
+
+    // Mag je deze kamer al in? Pas als alle kamers uit unlockAfter leeg zijn.
+    public bool CanEnter()
+    {
+        foreach (RoomManager room in unlockAfter)
+        {
+            if (room && !room.IsCleared()) return false;
         }
         return true;
     }

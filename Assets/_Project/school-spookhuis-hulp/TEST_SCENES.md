@@ -137,7 +137,7 @@ Een kleine ruimte met een paneel per testscene (titel, pathway-les, korte omschr
 | Sprint | Scenes |
 | --- | --- |
 | Prototype (12 t/m 25 nov) | T00, T01 t/m T07 (de basis van de loop) |
-| MVP (26 nov t/m 16 dec) | T08 t/m T11, T13 |
-| Polish (17 dec t/m 13 jan) | T12 en bijwerken van alle scenes naar de laatste scripts |
+| MVP (26 nov t/m 18 dec) | T08 t/m T11, T13 |
+| Polish (19 dec t/m 13 jan) | T12 en bijwerken van alle scenes naar de laatste scripts |
 
 Prioriteit: **Should**. De hoofdgame gaat voor; een testscene die de hele game blokkeert, wordt overgeslagen. Voor Claude Code geldt: eerst de systemen in de echte game, dan de testscene eromheen. Of en wanneer een testscene gemaakt wordt, staat op Trello.

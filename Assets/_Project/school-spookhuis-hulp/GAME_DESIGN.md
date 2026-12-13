@@ -57,7 +57,7 @@ Lantaarn of pot. Alleen als de val **open** is en de bundel op het spook staat, 
 Zaklamp en spookval hangen aan een riem om het middel (zoals in Phasmophobia). Pakken met de hand van de heup, terugsteken door ze bij de holster los te laten. Laat de speler ze vallen, dan keren ze terug naar de riem. Handen blijven vrij voor deuren, lades en puzzels.
 
 ### 4.5 Deuren en ruimtes
-Elke deur is pikzwart en **op slot** tot alle spoken van de kamer gevangen zijn. Daarna kan de speler erdoorheen **lopen, erin teleporteren of erop klikken**; pas dan laadt de volgende ruimte (de zwarte deur verbergt het laden). Een kleine **gang** is de hub, met een deur naar elke kamer. De zolderdeur blijft dicht zolang de zolder niet bestaat (Could). Bij voorkeur laadt steeds één ruimte tegelijk (prestaties).
+Elke deur is pikzwart en **op slot** tot alle spoken van de kamer gevangen zijn. Daarna kan de speler erdoorheen **lopen, erin teleporteren of erop klikken**; pas dan laadt de volgende ruimte (de zwarte deur verbergt het laden). Een kleine **gang** is de hub, met een deur naar elke kamer. Woonkamer en keuken zijn meteen open (in elke volgorde); de **zolder** gaat pas open als woonkamer en keuken leeg zijn (`RoomManager.unlockAfter`). Is de zolder leeg, dan zijn alle spoken gevangen en is het spel gewonnen. Bij voorkeur laadt steeds één ruimte tegelijk (prestaties).
 
 ### 4.6 Moed-meter
 Loopt leeg als een spook dichtbij is **en** de speler de andere kant op kijkt. Vult +15% bij een gevangen spook. Leeg = verlies. De meter staat los van de vangloop en loopt dus door tijdens het zoeken. (De naam "moed-meter" is een werknaam.)
@@ -110,10 +110,12 @@ Waar een eigen script nodig is (spookval, deurslot, puzzels), bouw je het als **
 
 | Ruimte | Thema | Spoken | Opmerking |
 | --- | --- | --- | --- |
-| Kamer 1 | Woonkamer | Boe, Giechel | vertical slice; kleinste kamer, eenvoudigste zichtlijnen |
+| Kamer 1 | Woonkamer | Boe, Giechel (vast) | vertical slice; kleinste kamer, eenvoudigste zichtlijnen |
 | Gang | hub | – | klein, bijna leeg, zwarte deur naar elke kamer |
-| Kamer 2 | Slaapkamer | Laken, Fluisteraar (Could: Rommelaar) | meer verstopplekken: bed, kast, ladekast |
-| Kamer 3 (Could) | Zolder | De Bewoner | laatste en spannendste kamer |
+| Kamer 2 | Keuken | 2 spoken, willekeurig uit de rest | meer verstopplekken: kastjes, aanrecht, tafel |
+| Kamer 3 | Zolder | 2 spoken, willekeurig uit de rest | laatste kamer: pas open als woonkamer en keuken leeg zijn |
+
+Elke kamer heeft **2 spoken** (`RoomManager.ghostCount`). In totaal 6 spoken; na de zolder is het spel gewonnen. (Bijgewerkt 13 dec: de keuken vervangt de slaapkamer en de zolder hoort nu bij de MVP.)
 
 Kamers worden gebouwd met een **modulaire kit** (muren recht/hoek/deurgat/raamgat, vloer, plafond, plint). `HidingSpot`s en puzzelvoorwerpen zijn **data per kamer** zodat de designer ze kan aanpassen zonder code.
 
