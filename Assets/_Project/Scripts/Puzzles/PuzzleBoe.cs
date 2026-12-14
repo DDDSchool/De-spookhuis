@@ -4,20 +4,21 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 public class PuzzleBoe: BasicGhostPuzzleKit
 {
     [SerializeField] private GameObject teddybearPrehabs;
-    private Transform teddybear;
-    private XRGrabInteractable teddybearGrab;
+    private RoomManager room;
+    private bool gotTeddybear = false;
 
     public override void OnCreate(RoomManager room)
     {
         print("creating");
         base.OnCreate(room);
+        this.room = room;
 
         Transform spot = GameManager.GetRandomValueOutOfList<Transform>(room.StorageSpawnable);
         room.StorageSpawnable.Remove(spot);
 
         if (spot == null) {Debug.LogError("no storage left"); return;}
-        teddybear = Instantiate(teddybearPrehabs, spot.position, spot.rotation, spot.parent).transform;
-        teddybearGrab = teddybear.GetComponent<XRGrabInteractable>();
+        GameObject teddybear = Instantiate(teddybearPrehabs, spot.position, spot.rotation, spot.parent);
+        room.teddybears.Add(teddybear.GetComponent<XRGrabInteractable>());
         ReturnToStart returnToStart = teddybear.GetComponent<ReturnToStart>();
         returnToStart.home = spot;
     }
@@ -31,17 +32,31 @@ public class PuzzleBoe: BasicGhostPuzzleKit
 
     void TryGive(Collider other)
     {
-        // Geen beer (meer)? Dan niets doen, anders volgt er een fout. Na game-over vang je niets meer.
-        if (!teddybear || GameManager.gameOver) return;
-        if (!other.transform.IsChildOf(teddybear)) return;
-        if (teddybearGrab && !teddybearGrab.isSelected) return;
+        // Eén beer per spook, ook als je er twee tegelijk in houdt. Na game-over vang je niets meer.
+        if (gotTeddybear || !room || GameManager.gameOver) return;
 
+        XRGrabInteractable teddybear = FindHeldTeddybear(other.transform);
+        if (!teddybear) return;
+        gotTeddybear = true;
+
+        // Uit de lijst: een gegeven beer telt niet nog eens bij het andere spook.
+        room.teddybears.Remove(teddybear);
         Destroy(teddybear.gameObject);
-        teddybear = null;
 
         // De geef-zone is klaar; zo telt een tweede aanraking niet nog eens.
         GetComponent<Collider>().enabled = false;
         Solve();
+    }
+
+    // Elke beer uit deze kamer telt, niet alleen de beer van dit spook: staan er twee beer-spoken,
+    // dan zie je niet welke beer bij wie hoort. Elk spook brengt één beer mee, dus er blijft er altijd een over.
+    XRGrabInteractable FindHeldTeddybear(Transform touched)
+    {
+        foreach (XRGrabInteractable teddybear in room.teddybears)
+        {
+            if (teddybear && teddybear.isSelected && touched.IsChildOf(teddybear.transform)) return teddybear;
+        }
+        return null;
     }
     #endregion
 }

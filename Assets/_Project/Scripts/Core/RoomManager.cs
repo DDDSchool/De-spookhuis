@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class RoomManager : MonoBehaviour
 {
@@ -22,6 +23,8 @@ public class RoomManager : MonoBehaviour
     
     [HideInInspector] public List<Transform> allSpawnableLocation;
     [HideInInspector] public int ghostCaught = 0;
+    // Alle beren in deze kamer. Ze zien er hetzelfde uit, dus elk beer-spook hier neemt elke beer aan (PuzzleBoe).
+    public readonly List<XRGrabInteractable> teddybears = new();
     [HideInInspector] public bool lightState = false;
     private List<Transform> spawnableSpots;
 
