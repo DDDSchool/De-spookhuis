@@ -100,6 +100,46 @@ public class GameSettings : ScriptableObject
     [Tooltip("Om de hoeveel seconden een nieuwe tril-puls komt.")]
     [Range(0.05f, 1f)] public float nearbyPulseInterval = 0.25f;
 
+    [Header("VFX (placeholders)")]
+    [Tooltip("Zuig-effect: hoeveel seconden een gevangen spook naar je borst vliegt. Korter dan winPanelDelay, anders komt het eindpaneel te vroeg.")]
+    [Range(0.3f, 3f)] public float suctionSeconds = 1.2f;
+
+    [Tooltip("Zuig-effect: hoeveel meter je borst onder je hoofd zit.")]
+    [Range(0.2f, 0.8f)] public float torsoBelowHead = 0.45f;
+
+    [Tooltip("Kleur van een spook zolang de zaklamp erop schijnt.")]
+    public Color ghostLitColor = new(1f, 0.55f, 0.7f);
+
+    [Tooltip("Hoeveel een spook heen en weer trilt in de bundel (in de schaal van het spook).")]
+    [Range(0f, 0.2f)] public float ghostShakeSize = 0.05f;
+
+    [Tooltip("Hoe snel een spook trilt in de bundel.")]
+    [Range(1f, 60f)] public float ghostShakeSpeed = 25f;
+
+    [Tooltip("Vanaf welk deel van de angstmeter hij rood klopt (0.75 = driekwart vol).")]
+    [Range(0f, 1f)] public float fearPulseFrom = 0.75f;
+
+    [Tooltip("Hoe vaak de angstmeter per seconde klopt. Onder de 3 blijven (lichtgevoelige epilepsie).")]
+    [Range(0.2f, 2.5f)] public float fearPulsesPerSecond = 1.5f;
+
+    [Tooltip("Hoeveel groter de angstmeter wordt bij elke klop (0.15 = 15%).")]
+    [Range(0f, 0.5f)] public float fearPulseSize = 0.15f;
+
+    [Tooltip("Kleur van de klop. De meter zelf is al rood, dus een lichte kleur valt op.")]
+    public Color fearPulseColor = new(1f, 0.9f, 0.3f);
+
+    [Tooltip("Hoe vaak de groene gloed van een open deur per seconde pulseert.")]
+    [Range(0.1f, 2.5f)] public float doorPulsesPerSecond = 0.6f;
+
+    [Tooltip("Hoe zwak de gloed van een open deur wordt tussen twee pulsen (0 = weg, 1 = geen puls).")]
+    [Range(0f, 1f)] public float doorGlowMin = 0.3f;
+
+    [Tooltip("Flikkerlicht: hoeveel een lamp hooguit zwakker wordt (0.35 = 35%).")]
+    [Range(0f, 0.6f)] public float flickerAmount = 0.35f;
+
+    [Tooltip("Flikkerlicht: hoe snel. Laag houden, snel knipperen is naar in VR.")]
+    [Range(0.2f, 3f)] public float flickerSpeed = 1.5f;
+
     [Header("Testscene: trektouw (station 2.1)")]
     [Tooltip("Hoe ver je het handvat omlaag kunt trekken, in meter.")]
     [Range(0.1f, 1.5f)] public float pullMaxDistance = 0.6f;

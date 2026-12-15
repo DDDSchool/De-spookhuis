@@ -51,7 +51,7 @@ Toestanden: `Hidden → Lured → InBeam → Caught`, met `Fleeing` als uitweg u
 Zaklamp pakken en richten met één hand (twee handen als *Should*). Detectie met een **kegel** (bundelhoek, afstand en zichtlijn: geen muur ertussen). De moed-meter zit **op de zaklamp**, zodat hij altijd in beeld is.
 
 ### 4.3 Spookval (`GhostTrap`)
-Lantaarn of pot. Alleen als de val **open** is en de bundel op het spook staat, loopt de vangtimer (2 s). De timer reset zodra de bundel wegvalt. Bij 2 s: zuig-VFX, spook krimpt in de val, "Gevangen!" + geluid + haptiek in beide controllers.
+Lantaarn of pot. Alleen als de val **open** is en de bundel op het spook staat, loopt de vangtimer (2 s). De timer reset zodra de bundel wegvalt. Bij 2 s: zuig-VFX, spook krimpt in de val, "Gevangen!" + geluid + haptiek in beide controllers. *Nu, zolang er geen spookval is (keuze van Viktor, 15 dec): het spook krimpt en vliegt naar de borst van de speler.*
 
 ### 4.4 Riem
 Zaklamp en spookval hangen aan een riem om het middel (zoals in Phasmophobia). Pakken met de hand van de heup, terugsteken door ze bij de holster los te laten. Laat de speler ze vallen, dan keren ze terug naar de riem. Handen blijven vrij voor deuren, lades en puzzels.

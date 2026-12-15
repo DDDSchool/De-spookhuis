@@ -1,4 +1,3 @@
-using DG.Tweening;
 using UnityEngine;
 
 [DisallowMultipleComponent] //disable multipuzzel in one
@@ -32,16 +31,15 @@ public class BasicGhostPuzzleKit : MonoBehaviour
         alrSolved = true;
         print($"solved {this} puzzle");
 
-        // Gevangen: helemaal zichtbaar, ook zonder UV-licht, zodat je het spook ziet wegvliegen.
+        // Gevangen: helemaal zichtbaar, ook zonder UV-licht, zodat je het spook naar je toe ziet vliegen.
         if (TryGetComponent(out GhostReveal reveal)) reveal.ShowFully();
 
         // Zuiggeluid bij het spook zelf (ruimtelijk), als het een geluidsbron heeft.
         AudioClip suction = GameManager.config.suctionSound;
         if (audioSource && suction) audioSource.PlayOneShot(suction);
 
-        //yeet the ghost up for testing
-        transform.DOMove(transform.position + Vector3.up * 5, 5)
-         .OnComplete(() => Destroy(gameObject));
+        // Het spook wordt in de speler gezogen en daarna opgeruimd.
+        Vfx.SuckIntoPlayer(transform);
 
         GameManager.CaughtGhost();
     }

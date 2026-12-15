@@ -30,6 +30,7 @@ public class CatchFeedback : MonoBehaviour
     {
         PanelPlacement.InFrontOfHead(message.transform);
         message.SetActive(true);
+        Vfx.Play(GameManager.config.catchVfx, message.transform.position);
         hideAt = Time.time + settings.catchMessageSeconds;
 
         AudioClip clip = GameManager.config.catchSound;

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: GameSettings
   m_EditorClassIdentifier: Assembly-CSharp::GameSettings
   smoothMoveAtStart: 0
+  snapTurnAtStart: 1
   vignetteAtStart: 1
   moveSpeed: 2.5
   snapTurnDegrees: 45
@@ -23,14 +24,35 @@ MonoBehaviour:
   returnMovedDistance: 0.1
   beamAngle: 25
   beamRange: 6
+  ghostRevealSeconds: 2
+  ghostFadeSeconds: 4
+  ghostHiddenAlpha: 0
   fearMax: 100
   fearPerSecond: 2
   fearPerCatch: 15
+  catchMessageSeconds: 1.5
+  catchHapticStrength: 0.6
+  catchHapticSeconds: 0.3
   winPanelDelay: 2
   endPanelDistance: 1.5
+  endPanelWallGap: 0.1
+  endPanelMinDistance: 0.5
   nearbyRadius: 3
   nearbyMaxStrength: 0.5
   nearbyPulseInterval: 0.25
+  suctionSeconds: 1.2
+  torsoBelowHead: 0.45
+  ghostLitColor: {r: 1, g: 0.55, b: 0.7, a: 1}
+  ghostShakeSize: 0.05
+  ghostShakeSpeed: 25
+  fearPulseFrom: 0.75
+  fearPulsesPerSecond: 1.5
+  fearPulseSize: 0.15
+  fearPulseColor: {r: 1, g: 0.9, b: 0.3, a: 1}
+  doorPulsesPerSecond: 0.6
+  doorGlowMin: 0.3
+  flickerAmount: 0.35
+  flickerSpeed: 1.5
   pullMaxDistance: 0.6
   pullMaxStrength: 1
   pullPulseInterval: 0.1

@@ -11,6 +11,10 @@ public class Flashlight : MonoBehaviour
     [SerializeField] GameSettings settings;
     [SerializeField] Light beam;
     [SerializeField] bool startOn;
+    [Tooltip("V01 en V08: de zichtbare kegel en het stof. Gaat samen met het licht aan en uit.")]
+    [SerializeField] GameObject beamVfx;
+    [Tooltip("De kegel (mesh van 1 m lang met straal 1); krijgt de maat van de echte bundel.")]
+    [SerializeField] Transform beamCone;
 
     XRGrabInteractable grab;
 
@@ -21,6 +25,11 @@ public class Flashlight : MonoBehaviour
         grab = GetComponent<XRGrabInteractable>();
         beam.spotAngle = settings.beamAngle;
         beam.range = settings.beamRange;
+        if (beamCone)
+        {
+            float radius = Mathf.Tan(settings.beamAngle / 2f * Mathf.Deg2Rad) * settings.beamRange;
+            beamCone.localScale = new Vector3(radius, radius, settings.beamRange);
+        }
         SetOn(startOn);
     }
 
@@ -62,5 +71,6 @@ public class Flashlight : MonoBehaviour
     {
         IsOn = on;
         beam.enabled = on;
+        if (beamVfx) beamVfx.SetActive(on);
     }
 }

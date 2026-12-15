@@ -36,10 +36,13 @@ public class LightSwitch: Toggleable
             switcher.DOLocalRotateQuaternion(target, switchdur);
         }
 
+        // Alleen bij echt aanzetten, niet als Start de stand herhaalt.
+        bool justTurnedOn = state && !GameManager.currentRoom.lightState;
         GameManager.currentRoom.lightState = state;
         foreach (Light light in GameManager.currentRoom.allLamp)
         {
             light.enabled = state;
+            if (justTurnedOn) Vfx.Play(GameManager.config.lampOnVfx, light.transform.position);
         }
     }
 }

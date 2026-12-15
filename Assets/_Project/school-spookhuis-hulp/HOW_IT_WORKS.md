@@ -20,6 +20,7 @@ Assets/_Project/
     Puzzles/     BasicGhostPuzzleKit (basis), PuzzleBoe, PuzzelGiechel
     World/       InteractableTrigger, Grabable, PhysicsOnTouch, RoomDoorInteractable, ReturnToStart, Toggleable, PullRope (testscene); later LightSwitch
     UI/          GameMenu (start- en pauzemenu), EndScreen (met score), CatchFeedback ("Gevangen!" + geluid + trilling), PanelPlacement, ComfortMenu, FpsCounter, ButtonFeedback (later Watch)
+    VFX/         Vfx (losse effecten en zuig-effect), DoorVfx, FearMeterPulse, FlickerLight
     Editor/      InteractableEditor (alleen in de editor, komt niet in de build)
   Data/          GameSettings.asset (later een GhostData per spook)
   Prefabs/       Player (de VR-speler), Zaklamp, Spookval_Placeholder
@@ -34,7 +35,7 @@ Assets/_Project/
     UI/          Placeholder_Beer
     Fonts/       Cinzel (titels) en Nunito (tekst en knoppen), allebei SemiBold, met hun OFL-licentie; TMP-fonts "Cinzel SDF" en "Nunito SDF" (Nunito is de standaard voor nieuwe tekst)
   Audio/         Placeholder: gefluister, gekraak, Gevangen, Zuig, DeurOntgrendeld (later roep per spook, ambient per kamer)
-  VFX/           (later: zuig-effect, Gevangen!, zwarte deur)
+  VFX/           placeholder-effecten per Trello-kaart (VFX_V02_Zuigen, VFX_V03_Gevangen, ...) met hun Materials, Textures en Meshes
   _Oud/          wat we niet meer gebruiken (template-resten, oude testscenes); niet in de build
   school-spookhuis-hulp/   deze documenten
 ```
@@ -120,7 +121,11 @@ Panelen zijn world-space en staan als prefab in `Prefabs/UI`. Tekst en plaatjes 
   De vaste geluiden (vangen, zuigen, deur van slot, deur open) staan in `Resources/GameManagerConfig`. Vervang daar een placeholder door het echte geluid, dan klopt het overal tegelijk.
 - **Spoken per kamer:** `ghostCount` op de `RoomManager` van de kamer (nu 2). Moet een kamer wachten op andere kamers, sleep die kamers in `unlockAfter` (de zolder wacht op woonkamer en keuken).
 - **Lettertypes:** titels in Cinzel SDF, de rest in Nunito SDF (`Art/Fonts`). Mist er een teken, dan valt TMP terug op LiberationSans.
-- **VFX:** zuig-effect, "Gevangen!" en de zwarte deur zitten in `VFX/`.
+- **VFX:** alles in `VFX/` is nu een placeholder. Een effect mooier maken: open de prefab in `VFX/Prefabs` en pas het Particle System aan.
+  - Zuigen, Gevangen!, spookwolk, deur en lamp-aan staan in `Resources/GameManagerConfig` (kopje VFX) en werken in elke scene.
+  - De bundel en het stof zitten in `Prefabs/Zaklamp`. Het pikzwarte deurblad (`M_PikZwart`) zit in `Prefabs/Deuren/ZwarteDeur`.
+  - Mist, zolderstof, spinnenwebben (object `VFX` per kamer), `FlickerLight` op de lampen en `FearMeterPulse` staan alleen in `MVP scene`.
+  - Snelheden, kleuren en sterktes staan in `Data/GameSettings` (kopje VFX).
 - **Kleuren:** palet per kamer staat in `Art/Palette`.
 
 ## 5. Waar het pathway bij hoort

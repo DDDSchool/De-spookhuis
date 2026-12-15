@@ -20,6 +20,11 @@ MonoBehaviour:
   suctionSound: {fileID: 8300000, guid: 4316cd3ac6509ce4590bd7b846c664e7, type: 3}
   doorUnlockSound: {fileID: 8300000, guid: 7fa4d7191f3606d40917b2aa8567812f, type: 3}
   doorOpenSound: {fileID: 8300000, guid: 32c3cc05ac5f22143bb52f2cbe4e42cf, type: 3}
+  suctionVfx: {fileID: 8560858766328560684, guid: a873bd61a7c31e144a5df965f33a56cb, type: 3}
+  catchVfx: {fileID: 3318869047629493199, guid: f43c193ed9830b2428cee1ea41a3198d, type: 3}
+  ghostPuffVfx: {fileID: 2191111295296786201, guid: 326a48553b6dea6488383fa6d117499b, type: 3}
+  doorVfx: {fileID: 880470894749752555, guid: be6d7a7dcd128b449819c9f0c83458b3, type: 3}
+  lampOnVfx: {fileID: 5031018116636984751, guid: 20fbd9ca66288df4786456aa03a71e7c, type: 3}
   ghostInfo:
   - ghostType: 0
     ghost: {fileID: 4408454588423161057, guid: f2cdcd92218a8654d9e7d647c49807db, type: 3}

@@ -29,6 +29,18 @@ public class GameManagerConfig : ScriptableObject
     [Tooltip("Als je door een deur gaat.")]
     public AudioClip doorOpenSound;
 
+    [Header("VFX (placeholders, in _Project/VFX/Prefabs)")]
+    [Tooltip("V02: spoor achter een gevangen spook dat naar je borst vliegt.")]
+    public GameObject suctionVfx;
+    [Tooltip("V03: sterretjes rond het bericht Gevangen!")]
+    public GameObject catchVfx;
+    [Tooltip("V04: wolkje als een spook verschijnt of weer verdwijnt.")]
+    public GameObject ghostPuffVfx;
+    [Tooltip("V05 en V06: het zuigende zwart en de groene gloed op elke deur.")]
+    public DoorVfx doorVfx;
+    [Tooltip("V10: vonkjes bij een lamp die aangaat.")]
+    public GameObject lampOnVfx;
+
     [Space(10)]
     [Header("Ghosts")]
     public List<GhostInfo> ghostInfo;

@@ -25,8 +25,12 @@ public class GhostReveal : MonoBehaviour
     bool litThisFrame;
     bool needsLight = true;
     bool gaveHintAlready = false;
+    bool appeared = false;  // V04: al een wolkje gehad bij het verschijnen?
+    float litAmount;        // V11: 0 = geen licht, 1 = vol in de bundel
+    Vector3 cardRest;
 
     const float minVisibleToMakeHint = .5f;
+    const float reactionSpeed = 4f; // hoe snel de reactie op de bundel opkomt en wegzakt
 
     void Awake()
     {
@@ -34,6 +38,7 @@ public class GhostReveal : MonoBehaviour
         block = new MaterialPropertyBlock();
         baseColor = card.sharedMaterial.GetColor(BaseColorId);
         basicGhost = GetComponent<BasicGhostPuzzleKit>();
+        cardRest = card.transform.localPosition;
 
         // Eén keer zoeken (niet elke frame). Ook zaklampen in een kamer die nu uit staat tellen mee.
         needsLight = FindAnyObjectByType<Flashlight>(FindObjectsInactive.Include) != null;
@@ -72,17 +77,37 @@ public class GhostReveal : MonoBehaviour
         else if (gaveHintAlready && Visibility < minVisibleToMakeHint) gaveHintAlready = false;
 
         float speed = litThisFrame ? 1f / settings.ghostRevealSeconds : -1f / settings.ghostFadeSeconds;
+        float nextLit = Mathf.MoveTowards(litAmount, litThisFrame ? 1f : 0f, reactionSpeed * Time.deltaTime);
         litThisFrame = false;
 
+        // V11: in de bundel trilt het spook een beetje heen en weer.
+        if (nextLit > 0f || litAmount > 0f)
+        {
+            float shake = Mathf.Sin(Time.time * settings.ghostShakeSpeed) * settings.ghostShakeSize * nextLit;
+            card.transform.localPosition = cardRest + Vector3.right * shake;
+        }
+
         float next = Mathf.Clamp01(Visibility + speed * Time.deltaTime);
-        if (next == Visibility) return; // niets veranderd: niets te doen
+        if (next == Visibility && nextLit == litAmount) return; // niets veranderd: niets te doen
         Visibility = next;
+        litAmount = nextLit;
         Apply();
+        PuffIfNeeded();
+    }
+
+    // V04: een wolkje als het spook half zichtbaar wordt, en nog een als het weer helemaal weg is.
+    void PuffIfNeeded()
+    {
+        bool appearsNow = !appeared && Visibility >= minVisibleToMakeHint;
+        bool goneNow = appeared && Visibility <= 0f;
+        if (!appearsNow && !goneNow) return;
+        appeared = appearsNow;
+        Vfx.Play(GameManager.config.ghostPuffVfx, Center);
     }
 
     void Apply()
     {
-        Color color = baseColor;
+        Color color = Color.Lerp(baseColor, settings.ghostLitColor, litAmount);
         color.a = Mathf.Lerp(settings.ghostHiddenAlpha, baseColor.a, Visibility);
 
         card.GetPropertyBlock(block);

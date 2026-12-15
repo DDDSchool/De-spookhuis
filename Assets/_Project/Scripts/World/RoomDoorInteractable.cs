@@ -13,13 +13,23 @@ public class RoomDoorInteractable: InteractableTrigger
         || (roomTarget && (roomTarget.closed || !roomTarget.CanEnter()));
 
     private bool wasLocked; // om te horen wanneer de deur van slot gaat
+    private DoorVfx vfx;
 
     protected override void Start()
     {
         base.Start();
         wasLocked = isLocked;
+        // Pas hier maken, niet in de prefab: anders tekent Outline ook een rand om de deeltjes.
+        if (GameManager.config.doorVfx) vfx = Instantiate(GameManager.config.doorVfx, transform);
+        if (vfx) vfx.SetUnlocked(!wasLocked);
         // Na elke vangst: rand opnieuw kleuren, en een klik als de deur net van slot ging.
         GameManager.onGhostCaught += OnGhostCaught;
+    }
+
+    // Je komt (weer) in deze kamer: de deur kan ondertussen van slot zijn gegaan.
+    void OnEnable()
+    {
+        if (vfx) vfx.SetUnlocked(!isLocked);
     }
 
     void OnDestroy()
@@ -53,6 +63,11 @@ public class RoomDoorInteractable: InteractableTrigger
         bool locked = isLocked;
         AudioClip unlock = GameManager.config.doorUnlockSound;
         if (wasLocked && !locked && unlock) AudioSource.PlayClipAtPoint(unlock, transform.position);
+        if (vfx)
+        {
+            vfx.SetUnlocked(!locked);
+            if (wasLocked && !locked) vfx.PlayUnlock();
+        }
         wasLocked = locked;
     }
 
