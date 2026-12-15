@@ -107,7 +107,7 @@ public class GhostReveal : MonoBehaviour
 
     void Apply()
     {
-        Color color = Color.Lerp(baseColor, settings.ghostLitColor, litAmount);
+        Color color = Color.Lerp(baseColor, baseColor * settings.ghostLitColor, litAmount);
         color.a = Mathf.Lerp(settings.ghostHiddenAlpha, baseColor.a, Visibility);
 
         card.GetPropertyBlock(block);

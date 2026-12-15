@@ -25,10 +25,10 @@ Alle spoken delen een basismodel en gedrag; ze verschillen in uiterlijk, geluid 
 | --- | --- | --- | --- | --- |
 | Boe | klein, rond, simpel gezicht | speelgoedbeer uit de lade halen en voor hem neerleggen | Woonkamer | Must |
 | Giechel | groen, breed gezicht | het licht aandoen (in het donker durft hij niet te lachen) | Woonkamer | Must |
-| Laken | klassiek spook onder een laken | het laken van hem afhalen met je handen | Slaapkamer | Must |
-| Fluisteraar | klein, grijsblauw, zwarte ogen | de radio uitzetten die hem overstemt | Slaapkamer | Must |
-| Rommelaar | simpel spook met handen | de gevallen vaas terugzetten op de kast | Slaapkamer | Could |
-| De Bewoner | één realistisch, donker spook, verschijnt nooit plotseling | familiefoto terugbrengen en de kaars aansteken | Zolder | Could |
+| Laken | klassiek spook onder een laken | het laken van hem afhalen met je handen | Keuken of zolder | Must |
+| Fluisteraar | klein, grijsblauw, zwarte ogen | de radio uitzetten die hem overstemt | Keuken of zolder | Must |
+| Rommelaar | simpel spook met handen | de vaas zoeken (in een kastje of krat) en terugzetten op het kleedje | Keuken of zolder | Must |
+| De Bewoner | één realistisch, donker spook, verschijnt nooit plotseling | familiefoto terugbrengen en de kaars aansteken | Zolder | Must |
 
 **Drie puzzeltypes, hergebruikt voor alle spoken:**
 1. een voorwerp **brengen** (naar de *geefzone* bij het spook: erbij houden of erin laten vallen);
@@ -167,7 +167,7 @@ Startmenu (Spelen, Comfort-instellingen, Stoppen), pauzemenu (hervatten, instell
 
 - **Must:** 2 kamers (woonkamer, slaapkamer) + gang, 4 spoken met puzzel, zaklamp, spookval, riem, meter, horloge met haptiek, spatial audio, pikzwarte deuren, menu's en eindscherm, alle VR-basis, comfort.
 - **Should:** gang als hub met schakelaar, tweehands-richten, weggegooide voorwerpen die terugkomen, spanning die oploopt, Play-Expo-vriendelijk starten.
-- **Could (pas na de vertical slice):** zolder met De Bewoner, Rommelaar, zaklamp-reacties per spooktype, moeilijkheidsgraden, uv-lamp, stem-nadoend spook, multiplayer (besloten door het team op 16 nov).
+- **Could (pas na de vertical slice):** zaklamp-reacties per spooktype, moeilijkheidsgraden, uv-lamp, stem-nadoend spook, multiplayer (besloten door het team op 16 nov).
 - **Won't:** jumpscares, geweld, PC-versie, savegames (de voortgang opslaan; comfort-instellingen onthouden mag wel), meer kamers dan woonkamer, slaapkamer, gang en (als Could) de zolder.
 
 Eerst álle Musts, dan Shoulds; een Could pas als alle Musts én Shoulds af zijn.

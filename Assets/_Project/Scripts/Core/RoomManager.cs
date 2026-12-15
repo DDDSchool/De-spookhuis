@@ -31,6 +31,7 @@ public class RoomManager : MonoBehaviour
     //configs
     const float spawnableVisualeHeight = .6f;
     const float spawnableVisualeForward = .2f;
+    const float maxReachHeight = 1f; // kaars en vaas staan liefst niet hoger dan dit (meter)
 
     void Awake()
     {
@@ -95,6 +96,35 @@ public class RoomManager : MonoBehaviour
             if (other != this && Vector3.Distance(other.transform.position, point) < myDistance) return false;
         }
         return true;
+    }
+
+    // Legt een puzzelvoorwerp op een vrije opbergplek (lade, kastje, krat). Gooi je het weg, dan komt het daar terug.
+    public GameObject SpawnInStorage(GameObject prefab)
+    {
+        Transform spot = GameManager.GetRandomValueOutOfList<Transform>(StorageSpawnable);
+        if (spot == null) {Debug.LogError($"no storage left in {roomType}"); return null;}
+        StorageSpawnable.Remove(spot);
+
+        GameObject item = Instantiate(prefab, spot.position, spot.rotation, spot.parent);
+        item.GetComponent<ReturnToStart>().home = spot;
+        return item;
+    }
+
+    // De hoogste vrije spookplek waar je ook zittend bij kunt (dus liefst op een meubel), en die plek uit de lijst,
+    // zodat het volgende spook er niet bovenop komt.
+    public Transform TakeHighestSpot()
+    {
+        Transform highest = null;
+        foreach (Transform spot in allSpawnableLocation)
+        {
+            if (spot.position.y > maxReachHeight) continue;
+            if (!highest || spot.position.y > highest.position.y) highest = spot;
+        }
+        // Alleen nog een hoge plek over? Dan die: liever hoog dan een puzzel die niet op te lossen is.
+        if (!highest && allSpawnableLocation.Count > 0) highest = allSpawnableLocation[0];
+        if (!highest) {Debug.LogError($"no spot left in {roomType}"); return null;}
+        allSpawnableLocation.Remove(highest);
+        return highest;
     }
 
     // Leeg = alle spoken die deze kamer kreeg zijn gevangen (een kamer zonder spoken is meteen leeg).

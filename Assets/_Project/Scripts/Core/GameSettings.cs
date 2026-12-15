@@ -100,6 +100,10 @@ public class GameSettings : ScriptableObject
     [Tooltip("Om de hoeveel seconden een nieuwe tril-puls komt.")]
     [Range(0.05f, 1f)] public float nearbyPulseInterval = 0.25f;
 
+    [Header("Puzzels")]
+    [Tooltip("Laken: hoeveel meter je het laken van het spook af moet trekken.")]
+    [Range(0.2f, 1.5f)] public float sheetPullDistance = 0.5f;
+
     [Header("VFX (placeholders)")]
     [Tooltip("Zuig-effect: hoeveel seconden een gevangen spook naar je borst vliegt. Korter dan winPanelDelay, anders komt het eindpaneel te vroeg.")]
     [Range(0.3f, 3f)] public float suctionSeconds = 1.2f;
@@ -107,7 +111,7 @@ public class GameSettings : ScriptableObject
     [Tooltip("Zuig-effect: hoeveel meter je borst onder je hoofd zit.")]
     [Range(0.2f, 0.8f)] public float torsoBelowHead = 0.45f;
 
-    [Tooltip("Kleur van een spook zolang de zaklamp erop schijnt.")]
+    [Tooltip("Tint van een spook zolang de zaklamp erop schijnt, bovenop zijn eigen kleur.")]
     public Color ghostLitColor = new(1f, 0.55f, 0.7f);
 
     [Tooltip("Hoeveel een spook heen en weer trilt in de bundel (in de schaal van het spook).")]

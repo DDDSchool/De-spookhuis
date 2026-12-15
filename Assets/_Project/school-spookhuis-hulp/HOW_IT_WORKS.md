@@ -17,7 +17,7 @@ Assets/_Project/
     Core/        GameManager, GameManagerConfig, RoomManager, FearMeter, GameSettings
     Player/      Player, ComfortSettings, Flashlight, HapticsManager, NearbyHaptics (later GhostTrap, Belt)
     Ghosts/      LookAtPlayer (later Ghost, GhostData, HidingSpot)
-    Puzzles/     BasicGhostPuzzleKit (basis), PuzzleBoe, PuzzelGiechel
+    Puzzles/     BasicGhostPuzzleKit (basis), PuzzleBoe, PuzzelGiechel, PuzzelFluisteraar, PuzzelLaken, PuzzelRommelaar, PuzzelBewoner
     World/       InteractableTrigger, Grabable, PhysicsOnTouch, RoomDoorInteractable, ReturnToStart, Toggleable, PullRope (testscene); later LightSwitch
     UI/          GameMenu (start- en pauzemenu), EndScreen (met score), CatchFeedback ("Gevangen!" + geluid + trilling), PanelPlacement, ComfortMenu, FpsCounter, ButtonFeedback (later Watch)
     VFX/         Vfx (losse effecten en zuig-effect), DoorVfx, FearMeterPulse, FlickerLight
@@ -105,6 +105,16 @@ Open `Data/GameSettings.asset` en pas het getal aan. Geen code nodig. Alle scrip
 Een bestaand spook aanpassen (uiterlijk, roep, puzzel) doe je alleen in zijn GhostData en prefab.
 
 ### Een puzzel maken of veranderen
+**Zo zit het nu (15 dec):** elk spook heeft een eigen prefab in `Prefabs/Spoken` met zijn puzzelscript erop. Welke prefab bij welk spook hoort, staat in `Resources/GameManagerConfig` (Ghost Info).
+
+| Spook | Script | Voorwerpen (`Prefabs/Props`) |
+| --- | --- | --- |
+| Laken | `PuzzelLaken` | `Laken`: pak het en trek het `sheetPullDistance` meter weg (`GameSettings`, kopje Puzzels) |
+| Rommelaar | `PuzzelRommelaar` | `Vaas` (in een kastje of krat) en `VaasPlek` (kleedje met een socket die alleen de vaas aanneemt) |
+| De Bewoner | `PuzzelBewoner` | `Familiefoto` (in een kastje of krat, geef hem aan het spook) en `Kaars` (aanklikken) |
+
+Een puzzel kiest zijn plekken met `RoomManager.SpawnInStorage` (lade, kastje, krat) en `RoomManager.TakeHighestSpot` (spookplek op een meubel). Een kamer heeft dus genoeg plekken nodig: 2 per spook en 1 opbergplek per voorwerp.
+
 Kies het type: **brengen** (voorwerp naar de geefzone), **openen of weghalen** (lade, laken) of **aan- of uitzetten** (licht, radio). Zet het juiste script op het prop, koppel het aan het spook en kies het plaatje voor de gedachtebel. Houd de regels aan: maximaal twee stappen, alles in dezelfde kamer, geen tekst, kan niet mislukken.
 
 ### Een verstopplek toevoegen
