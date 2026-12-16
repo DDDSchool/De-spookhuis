@@ -16,6 +16,8 @@ public class UiStyle : ScriptableObject
     public Sprite gloss;
     [Tooltip("Wit vinkje voor de schakelaars (het vinkje van Unity zelf is grijs en wordt dan te donker).")]
     public Sprite check;
+    [Tooltip("Alleen een rand (ring) met ronde hoeken. Voor het doorzichtige hologram: een Outline zou het ondoorzichtig maken.")]
+    public Sprite ring;
 
     [Header("Lettertypes")]
     public TMP_FontAsset titleFont;      // Cinzel Black
@@ -25,7 +27,8 @@ public class UiStyle : ScriptableObject
     public TMP_FontAsset bodyFont;       // Nunito (SemiBold)
 
     [Header("Paneel")]
-    public Color panelFill = new(0.141f, 0.090f, 0.200f, 0.97f);   // middernachtpaars
+    [Tooltip("Houd dit helemaal ondoorzichtig (alpha 1): anders schijnt de lichte rand erdoor als een rechthoek.")]
+    public Color panelFill = new(0.141f, 0.090f, 0.200f, 1f);      // middernachtpaars
     public Color panelRim = new(0.949f, 0.902f, 0.800f, 1f);       // bot-wit
     [Tooltip("Dikte van de rand van een paneel, in canvas-eenheden.")]
     public float panelRimWidth = 12f;
@@ -48,6 +51,10 @@ public class UiStyle : ScriptableObject
     public Color leaveRim = new(0.231f, 0.141f, 0.388f, 1f);
     [Tooltip("Dikte van de rand van een knop, in canvas-eenheden.")]
     public float buttonRimWidth = 8f;
+    [Tooltip("Grootste lettergrootte op een knop. Alle knoppen in een menu krijgen zo dezelfde maat; te lange woorden worden kleiner.")]
+    public float buttonTextSize = 48f;
+    [Tooltip("Hoeveel groter de klikzone van een knop is dan de knop zelf (deel van de maat), zodat het veren de klik niet kwijtraakt.")]
+    [Range(0f, 0.2f)] public float buttonHitPadding = 0.07f;
     [Range(0f, 1f)] public float glossAlpha = 0.35f;
 
     [Header("Tekst")]

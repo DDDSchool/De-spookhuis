@@ -50,6 +50,11 @@ MonoBehaviour:
   watchHologramSeconds: 6
   watchHologramFadeSeconds: 0.2
   watchHologramHeight: 0.1
+  uiHoverScale: 1.06
+  uiPressScale: 0.94
+  uiBounceSeconds: 0.15
+  uiPopFromScale: 0.85
+  uiPopSeconds: 0.25
   winPanelDelay: 2
   endPanelDistance: 1.5
   endPanelWallGap: 0.1

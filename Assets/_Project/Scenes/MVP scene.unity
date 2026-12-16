@@ -20817,12 +20817,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 56
+  m_fontSize: 55
   m_fontSizeBase: 56
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 24
-  m_fontSizeMax: 72
+  m_fontSizeMax: 55
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -22503,12 +22503,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 120
+  m_fontSize: 110
   m_fontSizeBase: 120
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 24
-  m_fontSizeMax: 120
+  m_fontSizeMax: 110
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -30953,10 +30953,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 72891853793830698, guid: 3570b74952e636a46a3a45e8bd08f118, type: 3}
-      propertyPath: m_fontSize
-      value: 55.85
-      objectReference: {fileID: 0}
-    - target: {fileID: 72891853793830698, guid: 3570b74952e636a46a3a45e8bd08f118, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4294967295
       objectReference: {fileID: 0}
@@ -30971,10 +30967,6 @@ PrefabInstance:
     - target: {fileID: 2904488274205964383, guid: 3570b74952e636a46a3a45e8bd08f118, type: 3}
       propertyPath: m_Name
       value: Menu
-      objectReference: {fileID: 0}
-    - target: {fileID: 3839328783467766940, guid: 3570b74952e636a46a3a45e8bd08f118, type: 3}
-      propertyPath: m_fontSize
-      value: 72
       objectReference: {fileID: 0}
     - target: {fileID: 3839328783467766940, guid: 3570b74952e636a46a3a45e8bd08f118, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -31021,10 +31013,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6501196597666749625, guid: 3570b74952e636a46a3a45e8bd08f118, type: 3}
-      propertyPath: m_fontSize
-      value: 72
-      objectReference: {fileID: 0}
-    - target: {fileID: 6501196597666749625, guid: 3570b74952e636a46a3a45e8bd08f118, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4294967295
       objectReference: {fileID: 0}
@@ -31032,6 +31020,10 @@ PrefabInstance:
       propertyPath: comfortPanel
       value: 
       objectReference: {fileID: 159957948}
+    - target: {fileID: 8123360356006242863, guid: 3570b74952e636a46a3a45e8bd08f118, type: 3}
+      propertyPath: m_fontSize
+      value: 73.1
+      objectReference: {fileID: 0}
     - target: {fileID: 8123360356006242863, guid: 3570b74952e636a46a3a45e8bd08f118, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4292933375

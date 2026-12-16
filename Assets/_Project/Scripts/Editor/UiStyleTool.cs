@@ -78,6 +78,7 @@ public static class UiStyleTool
     {
         // De bestaande achtergrond wordt de lichte rand; erin komt een donker vlak.
         SetSliced(bg, s.panel, s.panelRim, PanelBorder / s.panelCornerRadius);
+        bg.fillCenter = false; // het midden zie je toch niet (de Vulling ligt erover): niet tekenen scheelt werk op de Quest
         UnityEngine.UI.Image fill = Layer(bg.rectTransform, "Vulling", 0);
         Stretch(fill.rectTransform, s.panelRimWidth);
         SetSliced(fill, s.panel, s.panelFill, PanelBorder / Mathf.Max(1f, s.panelCornerRadius - s.panelRimWidth));
@@ -90,8 +91,13 @@ public static class UiStyleTool
 
         var rim = button.GetComponent<UnityEngine.UI.Image>();
         if (!rim) return;
+        RectTransform rect = rim.rectTransform;
+        PivotToCentre(rect); // dan veert de knop vanuit zijn midden, niet vanaf een rand
         UnityEngine.UI.Image fill = Pill(rim, s, fillColor, rimColor, s.buttonRimWidth);
         rim.raycastTarget = true; // de knop zelf vangt de straal
+        // Klikzone iets groter dan de knop: krimpt hij bij het indrukken, dan blijft je straal er toch op.
+        float w = rect.rect.width * s.buttonHitPadding, h = rect.rect.height * s.buttonHitPadding;
+        rim.raycastPadding = new Vector4(-w, -h, -w, -h);
 
         // Kleur bij aanwijzen en indrukken op het binnenvlak; het veren doet UiBounce.
         button.targetGraphic = fill;
@@ -110,16 +116,19 @@ public static class UiStyleTool
         {
             label.transform.SetAsLastSibling(); // tekst boven de sierlagen
             SetFont(label, s.buttonFont, s.buttonMaterial, s.buttonText);
-            FitOnOneLine(label, s.buttonRimWidth * 3f); // lange woorden passen altijd in de knop
+            label.raycastTarget = false; // alleen de knop zelf vangt de straal
+            // Alle knoppen dezelfde maat; lange woorden worden kleiner zodat ze passen.
+            FitOnOneLine(label, s.buttonRimWidth * 3f, Mathf.Min(s.buttonTextSize, rect.rect.height * 0.45f));
         }
     }
 
-    // Een lint (pil) achter de titel, met de titel in dikke letters erop.
+    // Een lint (pil) over bijna de hele breedte van het paneel, met de titel in dikke letters erop.
+    // De titel past zich aan het lint aan (niet andersom): in testscenes staan langere titels in hetzelfde paneel.
     static void StyleTitle(TMP_Text title, UiStyle s)
     {
+        // De ontworpen maat één keer onthouden: daarna staat autosize aan en is fontSizeMax die maat.
+        float designedSize = title.enableAutoSizing ? title.fontSizeMax : title.fontSize;
         SetFont(title, s.titleFont, s.titleMaterial, s.titleText);
-        title.alignment = TextAlignmentOptions.Center; // de tekst midden op het lint
-        title.textWrappingMode = TextWrappingModes.NoWrap;
         RectTransform t = title.rectTransform;
         RectTransform parent = (RectTransform)t.parent;
 
@@ -131,10 +140,25 @@ public static class UiStyleTool
         Vector2 centre = parent.InverseTransformPoint(t.TransformPoint(t.rect.center));
         r.anchoredPosition = centre - parent.rect.center;
         float height = t.rect.height + 10f;
-        float width = Mathf.Clamp(title.GetPreferredValues(title.text).x + height * 1.2f, height * 3f, parent.rect.width - 2f * s.panelCornerRadius);
+        float width = parent.rect.width - 2f * s.panelCornerRadius;
         r.sizeDelta = new Vector2(width, height);
         Pill(ribbon, s, s.ribbonFill, s.ribbonRim, s.buttonRimWidth);
         ribbon.raycastTarget = false;
+
+        // De titel precies over het lint, op één regel; te lang = kleiner.
+        t.anchorMin = r.anchorMin; t.anchorMax = r.anchorMax; t.pivot = r.pivot;
+        t.anchoredPosition = r.anchoredPosition;
+        t.sizeDelta = r.sizeDelta;
+        FitOnOneLine(title, height * 0.6f, designedSize);
+    }
+
+    // Andere pivot, zelfde plek op het scherm.
+    static void PivotToCentre(RectTransform rect)
+    {
+        Vector2 centre = new Vector2(0.5f, 0.5f);
+        Vector2 shift = Vector2.Scale(centre - rect.pivot, rect.rect.size);
+        rect.pivot = centre;
+        rect.anchoredPosition += shift;
     }
 
     static void StyleBody(TMP_Text text, UiStyle s)
@@ -182,7 +206,12 @@ public static class UiStyleTool
         if (!hologram) return;
         var bg = hologram.Find("Achtergrond").GetComponent<UnityEngine.UI.Image>();
         SetSliced(bg, s.panel, s.hologramFill, PanelBorder / 36f);
-        Outline(bg, s.hologramRim, 3f);
+        // Geen Outline: die tekent het hele vlak vier keer extra en maakt het hologram ondoorzichtig.
+        var oldOutline = bg.GetComponent<UnityEngine.UI.Outline>();
+        if (oldOutline) Object.DestroyImmediate(oldOutline, true);
+        UnityEngine.UI.Image rim = Layer(bg.rectTransform, "Rand", 0);
+        Stretch(rim.rectTransform, 0f);
+        SetSliced(rim, s.ring, s.hologramRim, PanelBorder / 36f);
         var count = hologram.Find("Aantal").GetComponent<TMP_Text>();
         SetFont(count, s.buttonFont, s.buttonMaterial, Color.white);
         var room = hologram.Find("Kamer").GetComponent<TMP_Text>();
@@ -206,7 +235,8 @@ public static class UiStyleTool
             var text = message.transform.Find("Tekst").GetComponent<TMP_Text>();
             text.transform.SetAsLastSibling();
             SetFont(text, s.titleFont, s.titleMaterial, s.titleText);
-            FitOnOneLine(text, bg.rectTransform.rect.height * 0.5f);
+            float h = bg.rectTransform.rect.height;
+            FitOnOneLine(text, h * 0.5f, h * 0.55f);
             if (!message.GetComponent<UiPop>()) message.AddComponent<UiPop>(); // popt bij elke vangst
             changed = true;
         }
@@ -219,7 +249,8 @@ public static class UiStyleTool
             var text = t.Find("Tekst").GetComponent<TMP_Text>();
             text.transform.SetAsLastSibling();
             SetFont(text, s.buttonFont, s.buttonMaterial, s.buttonText);
-            FitOnOneLine(text, bg.rectTransform.rect.height * 0.3f);
+            float h = bg.rectTransform.rect.height;
+            FitOnOneLine(text, h * 0.3f, h * 0.5f);
             changed = true;
         }
         foreach (FearMeter meter in Object.FindObjectsByType<FearMeter>(FindObjectsInactive.Include, FindObjectsSortMode.None))
@@ -283,14 +314,15 @@ public static class UiStyleTool
         outline.effectDistance = new Vector2(width, -width);
     }
 
-    // Altijd op één regel en binnen de pil: te lang, dan wordt de tekst kleiner (nooit groter dan hij was).
-    static void FitOnOneLine(TMP_Text text, float sideMargin)
+    // Altijd op één regel en binnen de pil: te lang, dan wordt de tekst kleiner. Nooit groter dan maxSize.
+    static void FitOnOneLine(TMP_Text text, float sideMargin, float maxSize)
     {
         text.textWrappingMode = TextWrappingModes.NoWrap;
         text.alignment = TextAlignmentOptions.Center;
         text.enableAutoSizing = true;
-        text.fontSizeMax = Mathf.Max(text.fontSizeMax, text.fontSize);
-        text.fontSizeMin = 24f;
+        text.fontSizeMax = maxSize;
+        text.fontSize = maxSize;
+        text.fontSizeMin = Mathf.Min(24f, maxSize);
         text.margin = new Vector4(sideMargin, 0f, sideMargin, 0f);
     }
 

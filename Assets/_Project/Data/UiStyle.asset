@@ -16,12 +16,13 @@ MonoBehaviour:
   panel: {fileID: 21300000, guid: 26a938740832b8042abd76acc311e87f, type: 3}
   gloss: {fileID: 21300000, guid: 5c33f92b52bb0f143bf6c858c83f36c7, type: 3}
   check: {fileID: 21300000, guid: 72af9d78aa5e57c468abddc3e7072072, type: 3}
+  ring: {fileID: 21300000, guid: dea48d1467b398f468fc789d2c308544, type: 3}
   titleFont: {fileID: 11400000, guid: 6479dcbae3b95ae4488550558c0b1de0, type: 2}
   titleMaterial: {fileID: 2100000, guid: 9a7b8ac997f5b834b977fc8474ce06a4, type: 2}
   buttonFont: {fileID: 11400000, guid: 10734729a6653594789ab8ca366defcf, type: 2}
   buttonMaterial: {fileID: 2100000, guid: 42593a39589186948a40652d1c9ccd4c, type: 2}
   bodyFont: {fileID: 11400000, guid: 228b78b8c8967074483f6de7f88a7d84, type: 2}
-  panelFill: {r: 0.141, g: 0.09, b: 0.2, a: 0.97}
+  panelFill: {r: 0.141, g: 0.09, b: 0.2, a: 1}
   panelRim: {r: 0.949, g: 0.902, b: 0.8, a: 1}
   panelRimWidth: 12
   panelCornerRadius: 56
@@ -34,6 +35,8 @@ MonoBehaviour:
   leaveFill: {r: 0.541, g: 0.388, b: 0.788, a: 1}
   leaveRim: {r: 0.231, g: 0.141, b: 0.388, a: 1}
   buttonRimWidth: 8
+  buttonTextSize: 48
+  buttonHitPadding: 0.07
   glossAlpha: 0.35
   titleText: {r: 1, g: 0.965, b: 0.878, a: 1}
   buttonText: {r: 1, g: 1, b: 1, a: 1}
