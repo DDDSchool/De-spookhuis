@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Alle instelbare getallen van de game staan op één plek: Data/GameSettings.asset.
-// Ontwerpers passen ze daar aan zonder code (zie GAME_DESIGN.md 4.8).
+// Ontwerpers passen ze daar aan zonder code; na playtests stellen we ze bij.
 // Elk systeem krijgt hier zijn eigen kopje. Scripts lezen hun waarde hier, nooit een los getal in de code.
 // "Voorlopig" = nog niet afgesproken met het team; stel bij na playtests (kaart D04).
 [CreateAssetMenu(fileName = "GameSettings", menuName = "Spookhuis/Game Settings")]
@@ -34,14 +34,14 @@ public class GameSettings : ScriptableObject
     [Range(0f, 1f)] public float startVolume = 0.7f;
 
     [Header("Voorwerpen")]
-    [Tooltip("Na hoeveel seconden een losgelaten voorwerp terug op zijn plek ligt (GAME_DESIGN 4.8: 'enkele seconden'). Voorlopig.")]
+    [Tooltip("Na hoeveel seconden een losgelaten voorwerp terug op zijn plek ligt (een paar seconden, zodat een puzzel nooit mislukt). Voorlopig.")]
     [Range(1f, 15f)] public float returnDelay = 5f;
 
     [Tooltip("Vanaf hoeveel meter van zijn plek een voorwerp als 'weg' telt en de terug-timer begint. Voorlopig.")]
     [Range(0.01f, 0.5f)] public float returnMovedDistance = 0.1f;
 
     [Header("Zaklamp")]
-    [Tooltip("Breedte van de lichtbundel in graden (GAME_DESIGN 4.8).")]
+    [Tooltip("Breedte van de lichtbundel in graden. Startwaarde 25.")]
     [Range(5f, 60f)] public float beamAngle = 25f;
 
     [Tooltip("Hoe ver de lichtbundel reikt, in meter. Voorlopig.")]
@@ -77,6 +77,77 @@ public class GameSettings : ScriptableObject
     [Tooltip("Hoe lang beide controllers trillen bij een vangst, in seconden.")]
     [Range(0.05f, 1f)] public float catchHapticSeconds = 0.3f;
 
+    [Header("Riem")]
+    [Tooltip("Hoeveel meter de riem onder je ogen hangt (als je recht vooruit kijkt). Werkt ook zittend, omdat de camera dan mee omhoog gaat. Voorlopig.")]
+    [Range(0.3f, 1f)] public float beltBelowHead = 0.65f;
+
+    [Tooltip("Hoeveel meter de riem achter je ogen hangt (als je recht vooruit kijkt; je ogen zitten voor je nek). Voorlopig.")]
+    [Range(0f, 0.3f)] public float beltBackOffset = 0.1f;
+
+    [Tooltip("Waar je nek zit, gezien vanaf je ogen: zoveel meter lager. Je hoofd draait om je nek, dus als je omlaag kijkt, " +
+             "blijft de riem op zijn plek in plaats van mee naar voren te schuiven.")]
+    [Range(0f, 0.2f)] public float neckBelowEyes = 0.1f;
+
+    [Tooltip("Waar je nek zit, gezien vanaf je ogen: zoveel meter naar achteren.")]
+    [Range(0f, 0.2f)] public float neckBehindEyes = 0.08f;
+
+    [Tooltip("Pas als je hoofd verder dan dit (graden) opzij kijkt, draait de riem mee. Zo blijven de houders stil als je even opzij kijkt.")]
+    [Range(0f, 90f)] public float beltYawDeadZone = 40f;
+
+    [Tooltip("Hoe snel de riem met je mee draait, in graden per seconde.")]
+    [Range(30f, 720f)] public float beltYawFollowSpeed = 180f;
+
+    [Header("Spookval")]
+    [Tooltip("Hoe nauwkeurig je de val op het spook moet richten: de hoek (graden) tussen de opening en het spook.")]
+    [Range(5f, 60f)] public float trapAimAngle = 30f;
+
+    [Tooltip("Tot hoeveel meter van het spook de val werkt.")]
+    [Range(0.5f, 6f)] public float trapRange = 3f;
+
+    [Tooltip("Hoe lang (seconden) je de val op het spook moet houden voordat het erin gezogen wordt.")]
+    [Range(0f, 3f)] public float trapAimSeconds = 0.5f;
+
+    [Tooltip("Hoe ver het deksel opengaat als een spook klaar is om gevangen te worden (graden). Zo zie je dat de val wil.")]
+    [Range(0f, 90f)] public float trapLidReadyAngle = 25f;
+
+    [Tooltip("Hoe ver het deksel opengaat tijdens het richten en zuigen (graden).")]
+    [Range(30f, 150f)] public float trapLidOpenAngle = 100f;
+
+    [Tooltip("Hoe lang het deksel erover doet om open of dicht te gaan (seconden).")]
+    [Range(0.05f, 1f)] public float trapLidSeconds = 0.25f;
+
+    [Tooltip("Hoe hard de controllers trillen als een spook op de val gaat wachten (beide handen) en als je het goed richt (de hand met de val). 0 tot 1.")]
+    [Range(0f, 1f)] public float trapHapticStrength = 0.25f;
+
+    [Tooltip("Hoe lang dat trillen duurt, in seconden.")]
+    [Range(0.05f, 1f)] public float trapHapticSeconds = 0.2f;
+
+    [Header("Horloge")]
+    [Tooltip("Hoe lang (seconden) het hologram boven het horloge blijft staan na een tik. Tik nog eens om het eerder weg te halen.")]
+    [Range(2f, 20f)] public float watchHologramSeconds = 6f;
+
+    [Tooltip("Hoe snel het hologram verschijnt en verdwijnt (seconden).")]
+    [Range(0.05f, 0.6f)] public float watchHologramFadeSeconds = 0.2f;
+
+    [Tooltip("Hoeveel meter het hologram boven het scherm van het horloge zweeft (recht omhoog, hoe je je pols ook draait).")]
+    [Range(0.03f, 0.3f)] public float watchHologramHeight = 0.1f;
+
+    [Header("UI (gevoel van knoppen en panelen)")]
+    [Tooltip("Hoeveel groter een knop wordt als je hem aanwijst (1 = niet).")]
+    [Range(1f, 1.2f)] public float uiHoverScale = 1.06f;
+
+    [Tooltip("Hoeveel kleiner een knop even wordt als je erop drukt (1 = niet).")]
+    [Range(0.8f, 1f)] public float uiPressScale = 0.94f;
+
+    [Tooltip("Hoe snel een knop veert, in seconden.")]
+    [Range(0.05f, 0.5f)] public float uiBounceSeconds = 0.15f;
+
+    [Tooltip("Met welke maat een paneel begint als het opengaat (1 = geen pop).")]
+    [Range(0.5f, 1f)] public float uiPopFromScale = 0.85f;
+
+    [Tooltip("Hoe lang het openpoppen van een paneel duurt, in seconden.")]
+    [Range(0.05f, 0.6f)] public float uiPopSeconds = 0.25f;
+
     [Header("Einde (gewonnen of game-over)")]
     [Tooltip("Hoeveel seconden na de laatste vangst het 'Gevangen!'-paneel verschijnt, zodat je het spook nog ziet wegvliegen.")]
     [Range(0f, 6f)] public float winPanelDelay = 2f;
@@ -105,10 +176,11 @@ public class GameSettings : ScriptableObject
     [Range(0.2f, 1.5f)] public float sheetPullDistance = 0.5f;
 
     [Header("VFX (placeholders)")]
-    [Tooltip("Zuig-effect: hoeveel seconden een gevangen spook naar je borst vliegt. Korter dan winPanelDelay, anders komt het eindpaneel te vroeg.")]
+    [Tooltip("Zuig-effect: hoeveel seconden een gevangen spook in de spookval vliegt (zonder val, zoals in testscenes: naar je borst). " +
+             "Zo lang kan de val ook geen tweede spook vangen. Korter dan winPanelDelay, anders komt het eindpaneel te vroeg.")]
     [Range(0.3f, 3f)] public float suctionSeconds = 1.2f;
 
-    [Tooltip("Zuig-effect: hoeveel meter je borst onder je hoofd zit.")]
+    [Tooltip("Zuig-effect zonder spookval: hoeveel meter je borst onder je hoofd zit.")]
     [Range(0.2f, 0.8f)] public float torsoBelowHead = 0.45f;
 
     [Tooltip("Tint van een spook zolang de zaklamp erop schijnt, bovenop zijn eigen kleur.")]

@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Comfort-paneel met schakelaars en een volumeschuif die ComfortSettings aansturen.
-// Dit is het begin van het comfort-menu uit GAME_DESIGN.md §8 (kaart U03).
+// Dit is het comfort-menu van de game (kaart U03); het pauzemenu opent het via "Instellingen".
 public class ComfortMenu : MonoBehaviour
 {
     [SerializeField] ComfortSettings comfort;

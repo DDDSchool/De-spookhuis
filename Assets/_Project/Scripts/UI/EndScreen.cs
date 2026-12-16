@@ -10,7 +10,7 @@ public class EndScreen : MonoBehaviour
     [SerializeField] TMP_Text title;
     [SerializeField] TMP_Text message;
     [SerializeField] Button retryButton;
-    [Tooltip("Naar het startmenu (GAME_DESIGN §8: opnieuw spelen of naar hoofdmenu).")]
+    [Tooltip("Naar het startmenu. Naast 'Opnieuw' kan de speler zo ook terug naar het hoofdmenu.")]
     [SerializeField] Button menuButton;
 
     [Header("Teksten")]

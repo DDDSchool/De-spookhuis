@@ -1,5 +1,5 @@
 // Shared palette and material helper for all placeholder props.
-// Colours from the moodboard + GAME_DESIGN.md §9 (flat colours, low/mid poly, joke-horror).
+// Colours from the moodboard and the team's art style (flat colours, low/mid poly, joke-horror).
 import * as THREE from 'three';
 
 export const PAL = {

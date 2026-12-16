@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 
-// Alle trillingen van de game lopen via dit ene script (GAME_DESIGN.md 4.7).
+// Alle trillingen van de game lopen via dit ene script, zodat ze elkaar niet in de weg zitten.
 // Het stuurt de Haptic Impulse Player op de linker of rechter controller aan.
 // Een tikje bij aanraken en pakken doet de Simple Haptic Feedback van het pathway al (les 2.1).
 public class HapticsManager : MonoBehaviour

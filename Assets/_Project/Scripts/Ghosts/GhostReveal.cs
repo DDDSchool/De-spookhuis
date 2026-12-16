@@ -26,6 +26,7 @@ public class GhostReveal : MonoBehaviour
     bool needsLight = true;
     bool gaveHintAlready = false;
     bool appeared = false;  // V04: al een wolkje gehad bij het verschijnen?
+    bool bubbleHidden = false; // puzzel opgelost: gedachtebel blijft weg
     float litAmount;        // V11: 0 = geen licht, 1 = vol in de bundel
     Vector3 cardRest;
 
@@ -52,12 +53,22 @@ public class GhostReveal : MonoBehaviour
     // De zaklamp roept dit aan in elke frame dat het spook in de bundel staat.
     public void Light() => litThisFrame = true;
 
-    // Bij vangen: helemaal zichtbaar, zodat je het spook ziet wegvliegen.
+    // Puzzel opgelost: helemaal zichtbaar, zodat je het spook ziet wachten en de val erop kunt richten.
+    // De reactie op de bundel (tint en trillen) gaat uit: het spook hoeft niet meer op de lamp te reageren.
     public void ShowFully()
     {
         needsLight = false;
         Visibility = 1f;
+        litAmount = 0f;
+        card.transform.localPosition = cardRest;
         Apply();
+    }
+
+    // Puzzel opgelost: het spook wil niets meer, dus de gedachtebel gaat weg.
+    public void HideBubble()
+    {
+        bubbleHidden = true;
+        if (bubble) bubble.alpha = 0f;
     }
 
     // LateUpdate: na de Update van de zaklamp, zodat Light() van deze frame al binnen is.
@@ -115,6 +126,6 @@ public class GhostReveal : MonoBehaviour
         card.SetPropertyBlock(block);
         card.enabled = color.a > 0.001f; // helemaal weg: niet tekenen (scheelt werk op de Quest)
 
-        if (bubble) bubble.alpha = Visibility;
+        if (bubble) bubble.alpha = bubbleHidden ? 0f : Visibility;
     }
 }

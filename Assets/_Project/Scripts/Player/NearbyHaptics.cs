@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Laat de linker controller trillen als de speler dichtbij dit object is:
-// zachtjes aan de rand, harder naarmate je dichterbij komt. In de game zit dit op elk spook (GAME_DESIGN.md 4.7).
+// zachtjes aan de rand, harder naarmate je dichterbij komt. Bedoeld voor elk spook in de game.
 // Afstand en sterkte staan in GameSettings. De HapticsManager kiest het sterkste verzoek (het dichtste spook).
 public class NearbyHaptics : MonoBehaviour
 {

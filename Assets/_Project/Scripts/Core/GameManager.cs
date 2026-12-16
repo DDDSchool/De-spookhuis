@@ -103,7 +103,7 @@ public static class GameManager
         //here the ghost that have always this spawn (only if that room wants ghosts)
         // count for prototype or testing
         if (GhostCountFor(RoomTypes.attic) > 0) AddGhostToRoom(RoomTypes.attic, GhostType.Bewoner);
-        // Woonkamer (vertical slice, PROJECT_PLAN fase 2): Boe, en wil de kamer 2 spoken dan ook Giechel.
+        // Woonkamer (de eerste kamer van de vertical slice): Boe, en wil de kamer 2 spoken dan ook Giechel.
         if (GhostCountFor(RoomTypes.livingRoom) > 0) AddGhostToRoom(RoomTypes.livingRoom, GhostType.Boe);
         if (GhostCountFor(RoomTypes.livingRoom) > 1) AddGhostToRoom(RoomTypes.livingRoom, GhostType.Giechel);
 

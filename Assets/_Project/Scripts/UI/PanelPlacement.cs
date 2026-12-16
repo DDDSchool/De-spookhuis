@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Zet een paneel (eindscherm, pauzemenu) één keer recht voor het hoofd van de speler.
-// Het volgt het hoofd daarna niet (geen gedwongen beweging, GAME_DESIGN §5).
+// Het volgt het hoofd daarna niet: geen gedwongen beweging, want dat maakt misselijk.
 public static class PanelPlacement
 {
     public static void InFrontOfHead(Transform panel)

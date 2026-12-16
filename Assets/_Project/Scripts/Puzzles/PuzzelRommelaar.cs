@@ -22,7 +22,8 @@ public class PuzzelRommelaar: BasicGhostPuzzleKit
         vase = newVase.GetComponent<XRGrabInteractable>();
 
         GameObject vaseSpot = Instantiate(vaseSpotPrefab, spot.position, spot.rotation, room.roomFolder.transform);
-        XRSocketInteractor socket = vaseSpot.GetComponentInChildren<XRSocketInteractor>();
+        // (true): de kamer staat bij de start nog uit, en zonder true vindt Unity niets in een uitgezette kamer.
+        XRSocketInteractor socket = vaseSpot.GetComponentInChildren<XRSocketInteractor>(true);
 
         // Alleen deze vaas past erin. Zonder filter pakt de socket ook je zaklamp of een beer.
         socket.hoverFilters.Add(new XRHoverFilterDelegate((_, item) => ReferenceEquals(item, vase)));

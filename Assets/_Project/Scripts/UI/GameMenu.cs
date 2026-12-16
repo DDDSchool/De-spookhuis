@@ -2,8 +2,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-// Startmenu (Spelen, Comfort-instellingen, Stoppen) en pauzemenu (Hervatten, Instellingen, Naar hoofdmenu),
-// zoals in GAME_DESIGN §8. Alle panelen hangen in de wereld en bedien je met de controller-ray.
+// Startmenu (Spelen, Comfort-instellingen, Stoppen) en pauzemenu (Hervatten, Instellingen, Naar hoofdmenu).
+// Alle panelen hangen in de wereld en bedien je met de controller-ray.
 // - Het startmenu hangt vast in de gang, voor het startpunt.
 // - Het pauzemenu open je met de menuknop van de linker controller (in de editor: Escape);
 //   het verschijnt één keer voor je hoofd en zet de tijd stil.

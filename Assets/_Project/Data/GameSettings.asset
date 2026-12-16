@@ -33,6 +33,23 @@ MonoBehaviour:
   catchMessageSeconds: 1.5
   catchHapticStrength: 0.6
   catchHapticSeconds: 0.3
+  beltBelowHead: 0.65
+  beltBackOffset: 0.1
+  neckBelowEyes: 0.1
+  neckBehindEyes: 0.08
+  beltYawDeadZone: 40
+  beltYawFollowSpeed: 180
+  trapAimAngle: 30
+  trapRange: 3
+  trapAimSeconds: 0.5
+  trapLidReadyAngle: 25
+  trapLidOpenAngle: 100
+  trapLidSeconds: 0.25
+  trapHapticStrength: 0.25
+  trapHapticSeconds: 0.2
+  watchHologramSeconds: 6
+  watchHologramFadeSeconds: 0.2
+  watchHologramHeight: 0.1
   winPanelDelay: 2
   endPanelDistance: 1.5
   endPanelWallGap: 0.1
@@ -40,6 +57,7 @@ MonoBehaviour:
   nearbyRadius: 3
   nearbyMaxStrength: 0.5
   nearbyPulseInterval: 0.25
+  sheetPullDistance: 0.5
   suctionSeconds: 1.2
   torsoBelowHead: 0.45
   ghostLitColor: {r: 1, g: 0.55, b: 0.7, a: 1}

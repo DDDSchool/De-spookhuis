@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 // Een voorwerp dat je weggooit of laat vallen, ligt na een paar seconden weer op zijn plek.
-// Zo kan een puzzel nooit mislukken (GAME_DESIGN.md §3). Zit het in een socket (bijvoorbeeld de geefzone),
+// Zo kan een puzzel nooit mislukken. Zit het in een socket (bijvoorbeeld de geefzone),
 // dan blijft het daar: het telt alleen als niemand en niets het vasthoudt.
 [RequireComponent(typeof(XRGrabInteractable))]
 public class ReturnToStart : MonoBehaviour
