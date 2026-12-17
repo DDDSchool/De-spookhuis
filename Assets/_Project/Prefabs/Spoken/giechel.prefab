@@ -205,6 +205,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GhostReveal
   card: {fileID: 5748758692090343617}
   bubble: {fileID: 3772877320078476532}
+  bubblePicture: {fileID: 4739985390429224184}
 --- !u!114 &7722433605133163726
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -616,15 +617,15 @@ RectTransform:
   m_GameObject: {fileID: 8338790084162281671}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.18, y: 2.18, z: 2.18}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 5790370460974256310}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -80, y: -31}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: 115, y: 5}
+  m_SizeDelta: {x: 160, y: 160}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1961374416582796507
 CanvasRenderer:
@@ -656,15 +657,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: 3
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 228b78b8c8967074483f6de7f88a7d84, type: 2}
-  m_sharedMaterial: {fileID: -3467334411569081312, guid: 228b78b8c8967074483f6de7f88a7d84, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 10734729a6653594789ab8ca366defcf, type: 2}
+  m_sharedMaterial: {fileID: 7983113987069180406, guid: 10734729a6653594789ab8ca366defcf, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+  m_fontColor: {r: 0.08, g: 0.06, b: 0.1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -681,8 +682,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 120
+  m_fontSizeBase: 120
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -867,12 +868,12 @@ GameObject:
   - component: {fileID: 3102366981337535133}
   - component: {fileID: 4739985390429224184}
   m_Layer: 0
-  m_Name: Plaatje (beer)
+  m_Name: Plaatje
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &9062433459864298346
 RectTransform:
   m_ObjectHideFlags: 0
@@ -889,8 +890,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.6}
   m_AnchorMax: {x: 0.5, y: 0.6}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 260, y: 260}
+  m_AnchoredPosition: {x: -70, y: 15}
+  m_SizeDelta: {x: 220, y: 220}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3102366981337535133
 CanvasRenderer:
@@ -913,14 +914,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 1, b: 0.25112224, a: 1}
-  m_RaycastTarget: 1
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4177708545826973428, guid: b4344add38d01d84dbce6428dab61422, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e3dae23b77392304980f68e76ecc097c, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

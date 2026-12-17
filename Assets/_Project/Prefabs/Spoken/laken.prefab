@@ -409,6 +409,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GhostReveal
   card: {fileID: 7499643940390665042}
   bubble: {fileID: 3233796849844257443}
+  bubblePicture: {fileID: 3312688973422951930}
 --- !u!114 &8866193675149708776
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -557,13 +558,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: af3f2a1b11ed91743b5a4045104d46b6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d24ce1de735251346b32ce711dfcb102, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

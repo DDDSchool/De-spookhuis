@@ -211,6 +211,15 @@ public static class GameManager
     // na "Naar hoofdmenu" weer wel (GameMenu leest dit).
     public static bool showStartMenu = true;
 
+    // Staat het startmenu nog open (nog niet op "Spelen" gedrukt)? Dan blijven de deuren dicht.
+    // GameMenu zet dit; een scene zonder startmenu (een testscene) laat het op false.
+    public static bool inStartMenu = false;
+
+    // Er is iets veranderd waardoor een deur open kan gaan (Spelen gedrukt, zaklamp gepakt).
+    // De deuren kleuren dan hun rand en gloed opnieuw (RoomDoorInteractable).
+    public static Action onDoorsMayChange;
+    public static void DoorsMayChange() => onDoorsMayChange?.Invoke();
+
     // Knop "Opnieuw": meteen weer spelen, zonder startmenu.
     static public void Restart() => ReloadScene(false);
 
@@ -251,6 +260,8 @@ public static class GameManager
         initRoomGenaration = null;
         onGhostCaught = null;
         onGameEnded = null;
+        onDoorsMayChange = null;
+        inStartMenu = false;
     }
 
     static void OnSceneLoaded(Scene scene, LoadSceneMode mode)

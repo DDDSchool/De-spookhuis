@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 // De zaklamp: pak hem en druk op de trekker om hem aan of uit te zetten (activation events, pathway les 2.2).
 // Het licht is paars (UV): een spook in de bundel wordt langzaam zichtbaar (GhostReveal).
@@ -20,8 +21,16 @@ public class Flashlight : MonoBehaviour
 
     public bool IsOn { get; private set; }
 
+    // De zaklamp in de scene. De deuren kijken of je hem bij je hebt.
+    public static Flashlight Main { get; private set; }
+
+    // In je hand of in de houder aan je riem: dan gaat hij mee naar de volgende kamer.
+    // Ligt hij nog op de tafel in de gang, dan niet (de gang gaat uit als je weggaat).
+    public bool WithPlayer => grab.isSelected;
+
     void Awake()
     {
+        Main = this;
         grab = GetComponent<XRGrabInteractable>();
         beam.spotAngle = settings.beamAngle;
         beam.range = settings.beamRange;
@@ -62,10 +71,34 @@ public class Flashlight : MonoBehaviour
     }
 
     // "activated" gaat af als je de trekker indrukt terwijl je de zaklamp vasthoudt.
-    void OnEnable() => grab.activated.AddListener(OnTrigger);
-    void OnDisable() => grab.activated.RemoveListener(OnTrigger);
+    void OnEnable()
+    {
+        grab.activated.AddListener(OnTrigger);
+        grab.selectEntered.AddListener(OnSelected);
+    }
+
+    void OnDisable()
+    {
+        grab.activated.RemoveListener(OnTrigger);
+        grab.selectEntered.RemoveListener(OnSelected);
+    }
+
+    void OnDestroy()
+    {
+        if (Main == this) Main = null;
+    }
 
     void OnTrigger(ActivateEventArgs args) => SetOn(!IsOn);
+
+    // Gaat de zaklamp in de houder aan je riem (een socket), dan gaat hij uit.
+    // Anders schijnt hij de hele tijd vanaf je heup, en dat kost ook werk op de Quest.
+    // Pak je hem voor het eerst, dan mogen de deuren in de gang open: die horen dat via GameManager.
+    // (Loslaten melden we niet: dan gaat hij meteen terug in de houder, en anders zouden de deuren elke keer klikken.)
+    void OnSelected(SelectEnterEventArgs args)
+    {
+        if (args.interactorObject is XRSocketInteractor) SetOn(false);
+        GameManager.DoorsMayChange();
+    }
 
     public void SetOn(bool on)
     {

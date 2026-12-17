@@ -13,6 +13,8 @@ public class GhostReveal : MonoBehaviour
 
     [SerializeField] Renderer card;      // het spook-plaatje
     [SerializeField] CanvasGroup bubble; // de gedachtebel
+    [Tooltip("Het plaatje in de gedachtebel (wat het spook wil). Na de puzzel wordt dit de spookval.")]
+    [SerializeField] UnityEngine.UI.Image bubblePicture;
 
     public float Visibility { get; private set; } // 0 = verborgen, 1 = helemaal zichtbaar
     public Vector3 Center => card.transform.position;
@@ -69,6 +71,19 @@ public class GhostReveal : MonoBehaviour
     {
         bubbleHidden = true;
         if (bubble) bubble.alpha = 0f;
+    }
+
+    // Puzzel opgelost en het spook wacht op de val: de gedachtebel laat nu de spookval zien ("vang me!").
+    // Andere dingen in de bel (zoals het getal van Giechel) gaan weg. Geen plaatje? Dan gaat de bel gewoon weg.
+    public void ShowBubbleIcon(Sprite icon)
+    {
+        if (!icon || !bubblePicture || !bubble) { HideBubble(); return; }
+        bubblePicture.sprite = icon;
+        bubblePicture.gameObject.SetActive(true);
+        ((RectTransform)bubblePicture.transform).anchoredPosition = Vector2.zero; // midden in de wolk (bij Giechel stond het opzij)
+        foreach (TMPro.TMP_Text text in bubble.GetComponentsInChildren<TMPro.TMP_Text>(true)) text.gameObject.SetActive(false);
+        bubbleHidden = false;
+        Apply();
     }
 
     // LateUpdate: na de Update van de zaklamp, zodat Light() van deze frame al binnen is.

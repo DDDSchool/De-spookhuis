@@ -9,7 +9,10 @@ public class RoomDoorInteractable: InteractableTrigger
     // Na het einde (gewonnen of game-over) werken de deuren niet meer, dus ook rood.
     // Geen huidige kamer (net tijdens het herladen van de scene): ook op slot, zonder foutmelding.
     // En op slot zolang de kamer erachter nog moet wachten op andere kamers (bijvoorbeeld de zolder als laatste).
+    // Ook op slot zolang het startmenu openstaat (nog niet op Spelen gedrukt), en zolang je de zaklamp niet bij je hebt:
+    // zonder zaklamp kun je in een kamer geen spook vinden, en de gang (waar hij op tafel ligt) gaat uit als je weggaat.
     private bool isLocked => GameManager.gameOver || GameManager.currentRoom == null || !GameManager.AllGhostInRoomAreCatch()
+        || GameManager.inStartMenu || (Flashlight.Main && !Flashlight.Main.WithPlayer)
         || (roomTarget && (roomTarget.closed || !roomTarget.CanEnter()));
 
     private bool wasLocked; // om te horen wanneer de deur van slot gaat
@@ -22,8 +25,9 @@ public class RoomDoorInteractable: InteractableTrigger
         // Pas hier maken, niet in de prefab: anders tekent Outline ook een rand om de deeltjes.
         if (GameManager.config.doorVfx) vfx = Instantiate(GameManager.config.doorVfx, transform);
         if (vfx) vfx.SetUnlocked(!wasLocked);
-        // Na elke vangst: rand opnieuw kleuren, en een klik als de deur net van slot ging.
-        GameManager.onGhostCaught += OnGhostCaught;
+        // Na elke vangst, na Spelen en als je de zaklamp pakt: rand opnieuw kleuren, en een klik als de deur net van slot ging.
+        GameManager.onGhostCaught += Refresh;
+        GameManager.onDoorsMayChange += Refresh;
     }
 
     // Je komt (weer) in deze kamer: de deur kan ondertussen van slot zijn gegaan.
@@ -34,7 +38,8 @@ public class RoomDoorInteractable: InteractableTrigger
 
     void OnDestroy()
     {
-        GameManager.onGhostCaught -= OnGhostCaught;
+        GameManager.onGhostCaught -= Refresh;
+        GameManager.onDoorsMayChange -= Refresh;
     }
 
     public override void Trigger(SelectEnterEventArgs args)
@@ -55,7 +60,7 @@ public class RoomDoorInteractable: InteractableTrigger
         base.OutLine(state);
     }
 
-    void OnGhostCaught()
+    void Refresh()
     {
         // Wordt een kamer vrij terwijl je naar de deur wijst, dan moet de rand meteen wit worden.
         if (outline && outline.enabled) OutLine(true);

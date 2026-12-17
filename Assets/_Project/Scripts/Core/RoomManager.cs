@@ -72,12 +72,20 @@ public class RoomManager : MonoBehaviour
             GameObject newGhost = Instantiate(GameManager.ghostModels[ghostType], transform);
 
             // Op een eigen plek, zodat twee spoken niet op elkaar staan.
+            Transform spot = null;
             if (allSpawnableLocation.Count > 0)
             {
-                Transform spot = GameManager.GetRandomValueOutOfList<Transform>(allSpawnableLocation);
+                spot = GameManager.GetRandomValueOutOfList<Transform>(allSpawnableLocation);
                 allSpawnableLocation.Remove(spot);
                 newGhost.transform.position = spot.position;
             }
+
+            // Elk spook laat je horlogehand trillen als je dichtbij bent (US-27),
+            // en zweeft af en toe naar een andere vrije plek in deze kamer.
+            if (!newGhost.GetComponent<NearbyHaptics>()) newGhost.AddComponent<NearbyHaptics>();
+            GhostWander wander = newGhost.GetComponent<GhostWander>();
+            if (!wander) wander = newGhost.AddComponent<GhostWander>();
+            wander.Init(this, spot);
             
             BasicGhostPuzzleKit ghostScript = newGhost.GetComponent<BasicGhostPuzzleKit>();
             ghostScript.OnCreate(this);

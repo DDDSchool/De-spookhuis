@@ -26,12 +26,18 @@ public class ComfortSettings : MonoBehaviour
     public bool Seated { get; private set; }
     public float Volume { get; private set; }
     public bool SnapTurn { get; private set; }
+    // Extra hoogte (meter) uit "Hoogte vaststellen". Kan ook negatief zijn (een lange speler gaat dan wat omlaag).
+    public float HeightOffset { get; private set; }
+
+    // Vangnet voor een verkeerde vloerhoogte (zie CheckImpossibleHeight).
+    float wrongHeightTime; // hoe lang je hoofd al op een onmogelijke hoogte zit
+    bool netGaveUp;        // het vangnet kreeg het niet goed (grens in GameSettings): niet elke seconde opnieuw proberen
 
     // De keuzes van de speler blijven bewaard als de scene opnieuw laadt ("Opnieuw" of "Naar hoofdmenu").
     // Static: die waarden horen bij het spel, niet bij deze ene scene. Pas na de eerste keuze telt dit.
     static bool remembered;
     static bool savedSmoothMove, savedSnapTurn, savedVignette, savedSeated;
-    static float savedVolume;
+    static float savedVolume, savedHeightOffset;
 
     void Awake()
     {
@@ -43,6 +49,7 @@ public class ComfortSettings : MonoBehaviour
             VignetteOn = savedVignette;
             Seated = savedSeated;
             Volume = savedVolume;
+            HeightOffset = savedHeightOffset;
         }
         else
         {
@@ -61,7 +68,7 @@ public class ComfortSettings : MonoBehaviour
         SetSnapTurn(SnapTurn);
         SetVignette(VignetteOn);
         SetVolume(Volume);
-        if (Seated) SetSeated(true);
+        ApplyHeight(); // zittend en/of een vastgestelde hoogte van de vorige keer
     }
 
     // Na elke Set: de keuze bewaren voor de volgende keer dat de scene laadt.
@@ -73,13 +80,61 @@ public class ComfortSettings : MonoBehaviour
         savedVignette = VignetteOn;
         savedSeated = Seated;
         savedVolume = Volume;
+        savedHeightOffset = HeightOffset;
     }
 
     void LateUpdate()
     {
+        CheckImpossibleHeight();
+
         // De XR Origin zet de camerahoogte opnieuw als je recentert (Meta-knop ingedrukt houden).
-        // Zittend zetten we daarom elke frame de juiste hoogte terug; dat kost bijna niets.
-        if (Seated) ApplyHeight();
+        // Zittend of met een vastgestelde hoogte zetten we daarom elke frame de juiste hoogte terug; dat kost bijna niets.
+        if (Seated || HeightOffset != 0f) ApplyHeight();
+    }
+
+    // Vangnet: zitten je ogen onder de vloer of veel te hoog, dan staat de vloer van de Quest verkeerd.
+    // Onder de vloer krijgt het lichaam van de speler een negatieve lengte en zakt het door de vloer.
+    // Bukken of onder een bed kijken telt niet: de grens ligt bij de vloer zelf (GameSettings: minEyeHeight).
+    // Blijft het een tijdje zo (niet de eerste frames, als de bril nog opstart), dan stellen we de hoogte zelf vast.
+    // Alleen tijdens het spelen: niet in de pauze, niet tijdens het wisselen van kamer en niet na het einde.
+    void CheckImpossibleHeight()
+    {
+        Transform head = xrOrigin.Camera.transform;
+        float eyesNow = head.position.y - xrOrigin.Origin.transform.position.y;
+        bool tracking = head.localPosition != Vector3.zero; // nog precies 0: de bril geeft nog geen positie door
+        bool playing = Time.timeScale > 0f && !GameManager.switching && !GameManager.gameOver;
+        bool wrong = eyesNow < settings.minEyeHeight || eyesNow > settings.maxEyeHeight;
+        wrongHeightTime = tracking && playing && wrong && !netGaveUp ? wrongHeightTime + Time.unscaledDeltaTime : 0f;
+        if (wrongHeightTime < settings.wrongHeightSeconds) return;
+
+        wrongHeightTime = 0f;
+        float offsetBefore = HeightOffset;
+        CalibrateHeight();
+        float eyesAfter = eyesNow + (HeightOffset - offsetBefore);
+        if (eyesAfter < settings.minEyeHeight || eyesAfter > settings.maxEyeHeight)
+        {
+            netGaveUp = true; // buiten de grenzen van heightOffsetMin/Max: "Hoogte vaststellen" probeert het weer
+            return;
+        }
+
+        // Ben je al door de vloer gezakt, dan terug naar het startpunt van de kamer. Sta je nog op de vloer, dan niet:
+        // dan blijf je gewoon staan waar je was.
+        RoomManager room = GameManager.currentRoom;
+        if (GameManager.player && room && room.spawn && transform.position.y < room.spawn.position.y - settings.sunkResetDepth)
+            GameManager.player.TeleportTo(room.spawn);
+    }
+
+    // "Hoogte vaststellen": sta of zit zoals je wilt spelen en kijk recht vooruit, en druk op de knop.
+    // Je ogen komen dan op een gewone staande hoogte (GameSettings: standingEyeHeight),
+    // of je nu lang of klein bent, zit, of de vloer van je Quest niet helemaal klopt.
+    public void CalibrateHeight()
+    {
+        netGaveUp = false; // een nieuwe poging: het vangnet mag weer
+        float eyesNow = xrOrigin.Camera.transform.position.y - xrOrigin.Origin.transform.position.y;
+        float wanted = HeightOffset + (settings.standingEyeHeight - eyesNow);
+        HeightOffset = Mathf.Clamp(wanted, settings.heightOffsetMin, settings.heightOffsetMax);
+        ApplyHeight();
+        Remember();
     }
 
     public void SetSmoothMove(bool on)
@@ -125,7 +180,7 @@ public class ComfortSettings : MonoBehaviour
         bool onFloor = xrOrigin.CurrentTrackingOriginMode == TrackingOriginModeFlags.Floor;
         float baseHeight = onFloor ? 0f : xrOrigin.CameraYOffset;
 
-        float target = baseHeight + (Seated ? settings.seatedExtraHeight : 0f);
+        float target = baseHeight + (Seated ? settings.seatedExtraHeight : 0f) + HeightOffset;
         Transform cameraOffset = xrOrigin.CameraFloorOffsetObject.transform;
         Vector3 position = cameraOffset.localPosition;
         if (Mathf.Approximately(position.y, target)) return;

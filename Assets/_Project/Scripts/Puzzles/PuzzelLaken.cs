@@ -16,6 +16,9 @@ public class PuzzelLaken: BasicGhostPuzzleKit
 
     const float vanishSeconds = 1f; // zo lang doet het laken erover om te verdwijnen na het loslaten
 
+    // Laken zit vast onder zijn laken: hij zweeft niet rond (het laken onthoudt zijn plek in de wereld).
+    public override bool CanWander => false;
+
     public override void OnCreate(RoomManager room)
     {
         restPosition = transform.position;

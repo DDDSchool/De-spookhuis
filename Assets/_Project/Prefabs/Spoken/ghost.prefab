@@ -348,6 +348,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GhostReveal
   card: {fileID: 5748758692090343617}
   bubble: {fileID: 3772877320078476532}
+  bubblePicture: {fileID: 4739985390429224184}
 --- !u!1 &4536015383025534927
 GameObject:
   m_ObjectHideFlags: 0
@@ -729,7 +730,7 @@ GameObject:
   - component: {fileID: 3102366981337535133}
   - component: {fileID: 4739985390429224184}
   m_Layer: 0
-  m_Name: Plaatje (beer)
+  m_Name: Plaatje
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -776,13 +777,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4177708545826973428, guid: b4344add38d01d84dbce6428dab61422, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 19a96966868ef164cbbee13217f18a79, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

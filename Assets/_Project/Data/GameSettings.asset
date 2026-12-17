@@ -18,6 +18,15 @@ MonoBehaviour:
   moveSpeed: 2.5
   snapTurnDegrees: 45
   seatedExtraHeight: 0.4
+  standingEyeHeight: 1.6
+  heightOffsetMin: -2.5
+  heightOffsetMax: 2.5
+  minEyeHeight: 0
+  maxEyeHeight: 2.6
+  sunkResetDepth: 0.3
+  wrongHeightSeconds: 1
+  fallResetDepth: 5
+  uiConfirmSeconds: 1.5
   volumeCap: 0.8
   startVolume: 0.7
   returnDelay: 4
@@ -33,6 +42,10 @@ MonoBehaviour:
   catchMessageSeconds: 1.5
   catchHapticStrength: 0.6
   catchHapticSeconds: 0.3
+  ghostsWander: 1
+  ghostWanderMinSeconds: 25
+  ghostWanderMaxSeconds: 45
+  ghostWanderSpeed: 0.3
   beltBelowHead: 0.65
   beltBackOffset: 0.1
   neckBelowEyes: 0.1
@@ -41,6 +54,7 @@ MonoBehaviour:
   beltYawFollowSpeed: 180
   trapAimAngle: 30
   trapRange: 3
+  trapSightMargin: 0.3
   trapAimSeconds: 0.5
   trapLidReadyAngle: 25
   trapLidOpenAngle: 100
@@ -63,6 +77,7 @@ MonoBehaviour:
   nearbyMaxStrength: 0.5
   nearbyPulseInterval: 0.25
   sheetPullDistance: 0.5
+  radioMusicVolume: 0.3
   suctionSeconds: 1.2
   torsoBelowHead: 0.45
   ghostLitColor: {r: 1, g: 0.55, b: 0.7, a: 1}

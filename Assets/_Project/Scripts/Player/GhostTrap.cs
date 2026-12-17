@@ -120,7 +120,7 @@ public class GhostTrap : MonoBehaviour
 
             float angle = Vector3.Angle(mouth.up, toGhost);
             if (angle >= bestAngle) continue;
-            if (Blocked(from, toGhost, distance, ghost.transform)) continue;
+            if (Blocked(from, toGhost, distance)) continue;
 
             best = ghost;
             bestAngle = angle;
@@ -128,13 +128,17 @@ public class GhostTrap : MonoBehaviour
         return best;
     }
 
-    // Zelfde check als de zaklamp: raakt de straal eerst iets anders dan het spook (muur, kast)?
-    // De val zelf zit op de laag Ignore Raycast, dus die telt niet mee.
-    static bool Blocked(Vector3 from, Vector3 toGhost, float distance, Transform ghost)
+    // Staat er een muur of kast tussen de val en het spook? Dan werkt het niet.
+    // - Triggers tellen niet mee: dat zijn onzichtbare zones (de geefzone van een spook, de houders aan je riem).
+    //   Die zone van Boe gaat uit als je de beer geeft; de zone van een ander spook mag Boe niet blokkeren.
+    // - Het laatste stukje vóór het spook telt niet mee: een kast of muur vlak achter het plaatje blokkeert dan niet.
+    // - De straal begint in de opening, binnen de eigen collider van de val: die raakt hij dus niet.
+    //   (De val zit op de laag Default, anders kan je hand hem niet pakken: de Near-Far Interactor zoekt alleen op Default.)
+    bool Blocked(Vector3 from, Vector3 toGhost, float distance)
     {
-        if (!Physics.Raycast(from, toGhost, out RaycastHit hit, distance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide))
-            return false;
-        return !hit.transform.IsChildOf(ghost);
+        float checkDistance = distance - settings.trapSightMargin;
+        if (checkDistance <= 0f) return false; // je staat er vlak bij: niets ertussen
+        return Physics.Raycast(from, toGhost, checkDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
     }
 
     void Catch(BasicGhostPuzzleKit ghost)

@@ -21,6 +21,12 @@ public class BasicGhostPuzzleKit : MonoBehaviour
     // Puzzel opgelost, maar nog niet gevangen: het spook wacht op de spookval.
     public bool IsLured => alrSolved && !caught;
 
+    // Puzzel opgelost (het spook wacht op de val, of is al gevangen).
+    public bool IsSolved => alrSolved;
+
+    // Mag dit spook rondzweven tussen spookplekken (GhostWander)? Een spook dat aan zijn plek vastzit, zegt nee.
+    public virtual bool CanWander => true;
+
     // Waar de val op moet richten: het spook-plaatje (dat zweeft boven zijn plek), anders het spook zelf.
     public Vector3 AimPoint => reveal ? reveal.Center : transform.position;
     private GhostReveal reveal; // pas bij Solve opgezocht (één keer, niet elke frame)
@@ -48,21 +54,20 @@ public class BasicGhostPuzzleKit : MonoBehaviour
         print($"solved {this} puzzle");
 
         // Het spook komt tevoorschijn: helemaal zichtbaar, ook zonder UV-licht.
-        // De gedachtebel gaat weg, want het spook wil niets meer.
-        if (TryGetComponent(out reveal))
-        {
-            reveal.ShowFully();
-            reveal.HideBubble();
-        }
+        if (TryGetComponent(out reveal)) reveal.ShowFully();
 
         // Is er een spookval, dan wacht het spook tot je de val erop richt (GhostTrap).
-        // Zonder val (bijvoorbeeld in een testscene) wordt het meteen gevangen, zoals eerst.
+        // De gedachtebel laat dan de spookval zien: "vang me!".
         if (GhostTrap.Active)
         {
+            if (reveal) reveal.ShowBubbleIcon(GameManager.config.trapBubbleIcon);
             Lured.Add(this);
             GhostTrap.Active.GhostLured();
             return;
         }
+
+        // Zonder val (bijvoorbeeld in een testscene) wordt het meteen gevangen, zoals eerst. De bel gaat weg.
+        if (reveal) reveal.HideBubble();
         Capture(null);
     }
 
@@ -73,6 +78,10 @@ public class BasicGhostPuzzleKit : MonoBehaviour
         if (caught) return;
         caught = true;
         Lured.Remove(this);
+
+        // Gevangen: niet meer trillen als je dichtbij bent (het spook vliegt nu naar je toe) en niet meer zweven.
+        if (TryGetComponent(out NearbyHaptics nearby)) nearby.enabled = false;
+        if (TryGetComponent(out GhostWander wander)) wander.enabled = false;
 
         // Zuiggeluid bij het spook zelf (ruimtelijk), als het een geluidsbron heeft.
         AudioClip suction = GameManager.config.suctionSound;

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4602602012115360322}
   - component: {fileID: 9189745560222807550}
   - component: {fileID: 1117236759887151889}
-  m_Layer: 2
+  m_Layer: 0
   m_Name: Spookval
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -256,7 +256,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2373070165006256500}
-  m_Layer: 2
+  m_Layer: 0
   m_Name: Mond
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -287,7 +287,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5944484496768377653}
-  m_Layer: 2
+  m_Layer: 0
   m_Name: Handvat (attach)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -319,7 +319,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2930548308442994446, guid: c4b77eedd66b82b45b12d58a71b53a0f, type: 3}
       propertyPath: m_Layer
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3987189475322452332, guid: c4b77eedd66b82b45b12d58a71b53a0f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -367,11 +367,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4952060027016586503, guid: c4b77eedd66b82b45b12d58a71b53a0f, type: 3}
       propertyPath: m_Layer
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7381513827210621539, guid: c4b77eedd66b82b45b12d58a71b53a0f, type: 3}
       propertyPath: m_Layer
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

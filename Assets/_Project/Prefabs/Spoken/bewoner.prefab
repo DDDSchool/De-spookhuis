@@ -59,13 +59,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 399c1dd884f6cc44888bfccbf6631d6a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7a2a454fa8e88044092728f79eb42bb2, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -319,6 +319,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GhostReveal
   card: {fileID: 1314861061162217821}
   bubble: {fileID: 8173886956201899926}
+  bubblePicture: {fileID: 4182085991552470210}
 --- !u!114 &70884688867303687
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -335,8 +336,8 @@ MonoBehaviour:
   photoPrefab: {fileID: 6609228789137798871, guid: 3fb93004f78007a4686c1df07eb4746b, type: 3}
   candlePrefab: {fileID: 8155752070236537871, guid: 0da31f4e5d45e8140bcbb4e090272d05, type: 3}
   bubbleImage: {fileID: 4182085991552470210}
-  photoIcon: {fileID: 21300000, guid: 399c1dd884f6cc44888bfccbf6631d6a, type: 3}
-  candleIcon: {fileID: 21300000, guid: ff4b09997f408ad4a94bb8b0921ec876, type: 3}
+  photoIcon: {fileID: 21300000, guid: 7a2a454fa8e88044092728f79eb42bb2, type: 3}
+  candleIcon: {fileID: 21300000, guid: de395951679ee1042b59d69f35df694f, type: 3}
 --- !u!1 &6040374147955223615
 GameObject:
   m_ObjectHideFlags: 0

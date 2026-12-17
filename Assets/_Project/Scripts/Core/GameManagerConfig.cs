@@ -19,6 +19,10 @@ public class GameManagerConfig : ScriptableObject
     [Tooltip("Alle instelbare getallen (Data/GameSettings). Zo kan elk script erbij via GameManager.config.settings.")]
     public GameSettings settings;
 
+    [Header("Gedachtebel")]
+    [Tooltip("Het plaatje in de gedachtebel als een spook op de spookval wacht (puzzel opgelost).")]
+    public Sprite trapBubbleIcon;
+
     [Header("Geluiden (placeholders tot de echte er zijn)")]
     [Tooltip("Na elke vangst, samen met het bericht Gevangen!")]
     public AudioClip catchSound;
